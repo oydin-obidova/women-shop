@@ -53,6 +53,15 @@ main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 0; }
 .kategoriyalar button { padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--pushti); background: var(--oq); color: var(--qizil-toq); font-weight: 500; }
 .kategoriyalar button.faol { background: var(--qizil); border-color: var(--qizil); color: var(--oq); }
 
+.filtr { display: flex; flex-direction: column; gap: 16px; padding: 18px; margin-bottom: 24px; background: var(--oq); border: 1px solid var(--chiziq); border-radius: 20px; }
+.filtr-qidiruv { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; background: var(--fon); border: 1.5px solid var(--chiziq); border-radius: 999px; color: var(--matn-och); transition: border-color .2s; }
+.filtr-qidiruv:focus-within { border-color: var(--qizil); }
+.filtr-qidiruv input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--matn); }
+.filtr-qidiruv input::placeholder { color: var(--matn-och); opacity: .75; }
+.filtr-qidiruv input::-webkit-search-cancel-button { display: none; }
+.filtr-tozalash { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--pushti-och); color: var(--qizil-toq); }
+.filtr .kategoriyalar { margin-bottom: 0; }
+
 .mahsulot-setka { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .karta { display: flex; flex-direction: column; background: var(--oq); border: 1px solid var(--chiziq); border-radius: 18px; overflow: hidden; }
 .karta-rasm { aspect-ratio: 4 / 5; background: var(--pushti-och); display: grid; place-items: center; color: var(--matn-och); font-size: 13px; }
@@ -109,6 +118,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 0; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding: 36px 24px; }
   .hero-shakl { display: none; }
   .mahsulot-setka { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .filtr { padding: 14px; gap: 12px; }
+  .kategoriyalar button { padding: 8px 14px; font-size: 14px; }
   .footer { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

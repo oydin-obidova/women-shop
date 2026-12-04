@@ -2,13 +2,14 @@ import MahsulotKartasi from './MahsulotKartasi.jsx'
 
 export default function MahsulotlarRoyxati({ mahsulotlar, bosh, qidiruvBor, tozalash, qoshish }) {
   if (mahsulotlar.length === 0) {
+    const boshKatalog = bosh && !qidiruvBor
     return (
       <div className="bosh-holat">
-        <h3>{bosh ? 'Katalog hozircha bo‘sh' : 'Mahsulot topilmadi'}</h3>
+        <h3>{boshKatalog ? 'Katalog hozircha bo‘sh' : 'Hech narsa topilmadi.'}</h3>
         <p>
-          {bosh
+          {boshKatalog
             ? 'Mahsulotlar qo‘shilgach, shu yerda ko‘rinadi.'
-            : 'Boshqa nom yoki kategoriya bilan qidirib ko‘ring.'}
+            : 'Boshqa nom yoki toifa bilan qidirib ko‘ring.'}
         </p>
         {qidiruvBor && <button className="matn-tugma" onClick={tozalash}>Filtrlarni tozalash</button>}
       </div>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import Kategoriyalar from './components/Kategoriyalar.jsx'
+import Filtr from './components/Filtr.jsx'
 import MahsulotlarRoyxati from './components/MahsulotlarRoyxati.jsx'
 import Savatcha from './components/Savatcha.jsx'
 import Footer from './components/Footer.jsx'
@@ -89,7 +89,13 @@ export default function App() {
             <h2>Katalog</h2>
             <span>{korinadigan.length} ta mahsulot</span>
           </div>
-          <Kategoriyalar royxat={kategoriyalar} tanlangan={kategoriya} tanlash={setKategoriya} />
+          <Filtr
+            qidiruv={qidiruv}
+            setQidiruv={setQidiruv}
+            kategoriyalar={kategoriyalar}
+            kategoriya={kategoriya}
+            setKategoriya={setKategoriya}
+          />
           <MahsulotlarRoyxati
             mahsulotlar={korinadigan}
             bosh={mahsulotlar.length === 0}

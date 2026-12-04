@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Krem ipak bluzka">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="mato" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf5ec"/>
+      <stop offset="1" stop-color="#eddfcc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="430" r="262" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="792" rx="190" ry="24" fill="#efc3d2" opacity="0.75"/>
+
+  <path d="M400 268 L344 250 L300 270 L284 524 L330 532 L336 436 L328 748 L472 748 L464 436 L470 532 L516 524 L500 270 L456 250 Z" fill="url(#mato)" stroke="#e0d0b8" stroke-width="4" stroke-linejoin="round"/>
+
+  <path d="M400 268 L366 256 L348 300 L400 328 Z" fill="#fffaF2" stroke="#e0d0b8" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M400 268 L434 256 L452 300 L400 328 Z" fill="#fffaF2" stroke="#e0d0b8" stroke-width="4" stroke-linejoin="round"/>
+
+  <path d="M400 330 L400 742" stroke="#e0d0b8" stroke-width="3"/>
+  <circle cx="400" cy="386" r="8" fill="#b3123f"/>
+  <circle cx="400" cy="452" r="8" fill="#b3123f"/>
+  <circle cx="400" cy="518" r="8" fill="#b3123f"/>
+  <circle cx="400" cy="584" r="8" fill="#b3123f"/>
+  <circle cx="400" cy="650" r="8" fill="#b3123f"/>
+
+  <path d="M356 470 C348 560 344 660 346 740" stroke="#e0d0b8" stroke-width="4" fill="none" opacity="0.8" stroke-linecap="round"/>
+  <path d="M444 470 C452 560 456 660 454 740" stroke="#e0d0b8" stroke-width="4" fill="none" opacity="0.8" stroke-linecap="round"/>
+
+  <path d="M300 270 C296 350 294 430 300 520" stroke="#e0d0b8" stroke-width="4" fill="none" opacity="0.7"/>
+  <path d="M500 270 C504 350 506 430 500 520" stroke="#e0d0b8" stroke-width="4" fill="none" opacity="0.7"/>
+</svg>

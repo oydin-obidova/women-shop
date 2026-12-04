@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": 1,
+    "nom": "Qizil atlas ko‘ylak",
+    "kategoriya": "Ko‘ylaklar",
+    "rasm": "atlas-koylak.svg",
+    "tavsif": "Yumshoq atlas mato, beli yopishgan, midi uzunlikda."
+  },
+  {
+    "id": 2,
+    "nom": "Krem ipak bluzka",
+    "kategoriya": "Bluzkalar",
+    "rasm": "ipak-bluzka.svg",
+    "tavsif": "Yengil ipak mato, uzun yeng, tugmali."
+  },
+  {
+    "id": 3,
+    "nom": "Bordo charm sumka",
+    "kategoriya": "Aksessuarlar",
+    "rasm": "charm-sumka.svg",
+    "tavsif": "Kichik o‘lchamdagi charm sumka, yelka tasmasi bilan."
+  }
+]

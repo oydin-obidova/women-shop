@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#b3123f" />
+<title>Women's shop — ayollar uchun onlayn do‘kon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --qizil: #b3123f;
+  --qizil-toq: #8c0d31;
+  --pushti: #f4a4bb;
+  --pushti-och: #fde4eb;
+  --fon: #fff5f8;
+  --matn: #3a1220;
+  --matn-och: #85586a;
+  --chiziq: #f3cfda;
+  --oq: #ffffff;
+  --sarlavha: 'Playfair Display', Georgia, serif;
+  --asosiy: 'Jost', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; font-family: var(--asosiy); color: var(--matn); background: var(--fon); }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--qizil); outline-offset: 2px; }
+
+.header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 14px max(24px, calc((100vw - 1180px) / 2)); background: var(--qizil); color: var(--oq); }
+.logo { font-family: var(--sarlavha); font-weight: 700; font-size: 24px; white-space: nowrap; }
+.qidiruv { flex: 1; max-width: 460px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; background: var(--oq); color: var(--matn-och); border-radius: 999px; margin-left: auto; }
+.qidiruv input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--matn); }
+.savat-tugma { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 2px solid var(--pushti); border-radius: 999px; background: transparent; color: var(--oq); }
+.savat-tugma b { min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 999px; background: var(--pushti); color: var(--qizil-toq); font-size: 12px; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 0; }
+
+.hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; min-height: 380px; padding: 56px 6%; border-radius: 28px; background: linear-gradient(120deg, var(--pushti-och), var(--pushti)); }
+.hero-matn { position: relative; z-index: 1; max-width: 520px; }
+.hero h1 { font-family: var(--sarlavha); font-size: clamp(34px, 5vw, 56px); line-height: 1.1; margin: 0 0 16px; color: var(--qizil-toq); }
+.hero p { font-size: 18px; line-height: 1.6; margin: 0 0 28px; color: var(--matn); }
+.asosiy-tugma { display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--qizil); color: var(--oq); font-weight: 600; border: 0; transition: background .2s; }
+.asosiy-tugma:hover { background: var(--qizil-toq); }
+.asosiy-tugma.keng { display: block; text-align: center; }
+.hero-shakl { position: relative; height: 300px; }
+.aylana { position: absolute; border-radius: 50%; }
+.a1 { width: 260px; height: 260px; right: 8%; top: 10px; background: var(--qizil); }
+.a2 { width: 150px; height: 150px; right: 38%; bottom: 0; background: var(--oq); opacity: .85; }
+.a3 { width: 70px; height: 70px; right: 2%; bottom: 20px; background: var(--qizil-toq); }
+
+.katalog { padding: 56px 0 72px; }
+.katalog-bosh { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+.katalog-bosh h2 { font-family: var(--sarlavha); font-size: 34px; margin: 0; color: var(--qizil-toq); }
+.katalog-bosh span { color: var(--matn-och); font-size: 14px; }
+
+.kategoriyalar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.kategoriyalar button { padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--pushti); background: var(--oq); color: var(--qizil-toq); font-weight: 500; }
+.kategoriyalar button.faol { background: var(--qizil); border-color: var(--qizil); color: var(--oq); }
+
+.mahsulot-setka { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.karta { display: flex; flex-direction: column; background: var(--oq); border: 1px solid var(--chiziq); border-radius: 18px; overflow: hidden; }
+.karta-rasm { aspect-ratio: 4 / 5; background: var(--pushti-och); display: grid; place-items: center; color: var(--matn-och); font-size: 13px; }
+.karta-rasm img { width: 100%; height: 100%; object-fit: cover; }
+.karta-malumot { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 16px; }
+.karta-kategoriya { margin: 0 0 4px; font-size: 12px; color: var(--matn-och); }
+.karta h3 { margin: 0 0 6px; font-family: var(--sarlavha); font-size: 17px; line-height: 1.3; }
+.karta-tavsif { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: var(--matn-och); }
+.karta-past { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.karta-past strong { color: var(--qizil); font-size: 15px; }
+.karta-past button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--qizil); color: var(--oq); display: grid; place-items: center; }
+.karta-past button:hover:not(:disabled) { background: var(--qizil-toq); }
+.karta-past button:disabled { background: var(--chiziq); cursor: not-allowed; }
+
+.bosh-holat { text-align: center; padding: 56px 24px; background: var(--oq); border: 2px dashed var(--pushti); border-radius: 20px; }
+.bosh-holat h3 { font-family: var(--sarlavha); font-size: 22px; margin: 0 0 8px; color: var(--qizil-toq); }
+.bosh-holat p { margin: 0; color: var(--matn-och); }
+.matn-tugma { margin-top: 14px; border: 0; background: none; color: var(--qizil); font-weight: 600; text-decoration: underline; }
+
+.parda { position: fixed; inset: 0; z-index: 30; background: rgba(58, 18, 32, .45); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.parda.korinadi { opacity: 1; pointer-events: auto; }
+.savat { position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: min(420px, 100%); display: flex; flex-direction: column; background: var(--oq); transform: translateX(100%); transition: transform .3s ease; }
+.savat.ochiq { transform: none; }
+.savat-bosh { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: var(--qizil); color: var(--oq); }
+.savat-bosh h2 { margin: 0; font-family: var(--sarlavha); font-size: 22px; }
+.ikon-tugma { border: 0; background: transparent; color: inherit; display: grid; place-items: center; padding: 6px; }
+.savat-bosh-matn { padding: 28px 20px; color: var(--matn-och); }
+.savat-royxat { list-style: none; margin: 0; padding: 8px 20px; flex: 1; overflow-y: auto; }
+.savat-royxat li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--chiziq); }
+.savat-rasm { width: 64px; height: 80px; flex: none; border-radius: 10px; background: var(--pushti-och); overflow: hidden; }
+.savat-rasm img { width: 100%; height: 100%; object-fit: cover; }
+.savat-info { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.savat-info span { color: var(--qizil); font-weight: 600; }
+.soni { display: flex; align-items: center; gap: 10px; }
+.soni button { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--pushti); background: var(--oq); color: var(--qizil); display: grid; place-items: center; }
+.savat .ikon-tugma { color: var(--matn-och); }
+.savat-past { padding: 18px 20px 22px; border-top: 1px solid var(--chiziq); }
+.jami { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.jami strong { font-family: var(--sarlavha); font-size: 22px; color: var(--qizil); }
+.eslatma { margin: 0; font-size: 13px; color: var(--matn-och); text-align: center; }
+
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 30px max(24px, calc((100vw - 1180px) / 2)); background: var(--qizil-toq); color: var(--pushti-och); }
+.footer .logo { color: var(--oq); }
+.footer-aloqa { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; }
+.footer p { margin: 0; font-size: 13px; opacity: .8; }
+
+@media (max-width: 960px) { .mahsulot-setka { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px) {
+  .header { flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+  .qidiruv { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
+  .savat-tugma { margin-left: auto; }
+  .savat-tugma span { display: none; }
+  main { padding: 18px 16px 0; }
+  .hero { grid-template-columns: 1fr; min-height: 0; padding: 36px 24px; }
+  .hero-shakl { display: none; }
+  .mahsulot-setka { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .footer { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+</style>
+</head>
+<body>
+<!-- Bu fayl npm kerak bo‘lmagan oddiy ko‘rinish (preview). Brauzerda ikki marta bosib oching.
+     Asosiy loyiha: frontend/ papkasi (React). Mahsulotlar quyidagi MAHSULOTLAR massivida. -->
+<div class="sahifa">
+  <header class="header">
+    <a class="logo" href="#">Women’s shop</a>
+    <label class="qidiruv">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="qidiruv" placeholder="Mahsulot qidirish" aria-label="Mahsulot qidirish" />
+    </label>
+    <button class="savat-tugma" id="savatTugma" aria-label="Savat">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Savat</span><b id="savatSoni">0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-matn">
+        <h1>Ayollar uchun chiroyli tanlov</h1>
+        <p>Kiyim, aksessuar va sovg‘alar bir joyda. Yoqqanini savatga qo‘shing.</p>
+        <a class="asosiy-tugma" href="#katalog">Katalogga o‘tish</a>
+      </div>
+      <div class="hero-shakl" aria-hidden="true"><span class="aylana a1"></span><span class="aylana a2"></span><span class="aylana a3"></span></div>
+    </section>
+    <section class="katalog" id="katalog">
+      <div class="katalog-bosh"><h2>Katalog</h2><span id="hisob">0 ta mahsulot</span></div>
+      <div class="kategoriyalar" id="kategoriyalar"></div>
+      <div id="royxat"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong class="logo">Women’s shop</strong>
+    <div class="footer-aloqa" id="aloqa"></div>
+    <p>© <span id="yil"></span> Women’s shop</p>
+  </footer>
+
+  <div class="parda" id="parda"></div>
+  <aside class="savat" id="savat" aria-label="Savat">
+    <div class="savat-bosh"><h2>Savat</h2><button class="ikon-tugma" id="yopish" aria-label="Yopish">✕</button></div>
+    <div id="savatIchi"></div>
+  </aside>
+</div>
+
+<script>
+// ===== Ma’lumotlar: shu yerga yozing (frontend/src/ dagi json fayllarga mos) =====
+// Mahsulot: { id: 1, nom: "Nomi", narx: 3900000, kategoriya: "Kategoriya", rasm: "fayl.jpg", tavsif: "Ixtiyoriy" }
+// Rasmlar: frontend/public/rasmlar/ ichida; bu yerda yo‘l: "frontend/public/rasmlar/fayl.jpg"
+const MAHSULOTLAR = [];
+const ALOQA = { telefon: "", telegram: "", manzil: "" };
+// ================================================================================
+
+const RASM_YOLI = "frontend/public/rasmlar/";
+const KALIT = "womens-shop-savat-preview";
+let qidiruv = "", kategoriya = "Hammasi", savat = [];
+try { const v = JSON.parse(localStorage.getItem(KALIT)); if (Array.isArray(v)) savat = v; } catch (e) {}
+
+const $ = (id) => document.getElementById(id);
+const narx = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const saqla = () => { try { localStorage.setItem(KALIT, JSON.stringify(savat)); } catch (e) {} };
+
+function korinadigan() {
+  const q = qidiruv.trim().toLowerCase();
+  return MAHSULOTLAR.filter((m) => (kategoriya === "Hammasi" || m.kategoriya === kategoriya) && (!q || m.nom.toLowerCase().includes(q)));
+}
+
+function chizKategoriya() {
+  const royxat = [...new Set(MAHSULOTLAR.map((m) => m.kategoriya).filter(Boolean))];
+  $("kategoriyalar").innerHTML = royxat.length
+    ? ["Hammasi", ...royxat].map((k) => `<button class="${k === kategoriya ? "faol" : ""}" data-k="${esc(k)}">${esc(k)}</button>`).join("")
+    : "";
+}
+
+function chizRoyxat() {
+  const r = korinadigan();
+  $("hisob").textContent = r.length + " ta mahsulot";
+  if (!r.length) {
+    const bosh = MAHSULOTLAR.length === 0;
+    $("royxat").innerHTML = `<div class="bosh-holat"><h3>${bosh ? "Katalog hozircha bo‘sh" : "Mahsulot topilmadi"}</h3><p>${bosh ? "Mahsulotlar qo‘shilgach, shu yerda ko‘rinadi." : "Boshqa nom yoki kategoriya bilan qidirib ko‘ring."}</p></div>`;
+    return;
+  }
+  $("royxat").innerHTML = `<div class="mahsulot-setka">` + r.map((m) => `
+    <article class="karta">
+      <div class="karta-rasm">${m.rasm ? `<img src="${RASM_YOLI}${esc(m.rasm)}" alt="${esc(m.nom)}" loading="lazy">` : "<span>Rasm yo‘q</span>"}</div>
+      <div class="karta-malumot">
+        ${m.kategoriya ? `<p class="karta-kategoriya">${esc(m.kategoriya)}</p>` : ""}
+        <h3>${esc(m.nom)}</h3>
+        ${m.tavsif ? `<p class="karta-tavsif">${esc(m.tavsif)}</p>` : ""}
+        <div class="karta-past"><strong>${m.narx ? narx(m.narx) : "Narx kiritilmagan"}</strong>
+          <button data-qosh="${m.id}" ${m.narx ? "" : "disabled"} aria-label="Savatga qo‘shish" title="Savatga qo‘shish">+</button></div>
+      </div>
+    </article>`).join("") + `</div>`;
+}
+
+function chizSavat() {
+  const qat = savat.map((q) => ({ m: MAHSULOTLAR.find((x) => x.id === q.id), soni: q.soni })).filter((q) => q.m && q.m.narx);
+  $("savatSoni").textContent = qat.reduce((s, q) => s + q.soni, 0);
+  if (!qat.length) { $("savatIchi").innerHTML = `<p class="savat-bosh-matn">Savat bo‘sh. Katalogdan mahsulot tanlang.</p>`; return; }
+  const jami = qat.reduce((s, q) => s + q.soni * q.m.narx, 0);
+  $("savatIchi").innerHTML = `<ul class="savat-royxat">` + qat.map(({ m, soni }) => `
+    <li><div class="savat-rasm">${m.rasm ? `<img src="${RASM_YOLI}${esc(m.rasm)}" alt="">` : ""}</div>
+      <div class="savat-info"><strong>${esc(m.nom)}</strong><span>${narx(m.narx)}</span>
+        <div class="soni"><button data-om="${m.id}" data-f="-1" aria-label="Kamaytirish">−</button><b>${soni}</b><button data-om="${m.id}" data-f="1" aria-label="Ko‘paytirish">+</button></div></div>
+      <button class="ikon-tugma" data-och="${m.id}" aria-label="O‘chirish">🗑</button></li>`).join("") + `</ul>
+    <div class="savat-past"><div class="jami"><span>Jami</span><strong>${narx(jami)}</strong></div>
+    ${ALOQA.telefon ? `<a class="asosiy-tugma keng" href="tel:${esc(ALOQA.telefon.replace(/\s/g, ""))}">Buyurtma uchun qo‘ng‘iroq qilish</a>` : `<p class="eslatma">Buyurtma berish uchun aloqa raqami hali kiritilmagan.</p>`}</div>`;
+}
+
+function chizAloqa() {
+  $("aloqa").innerHTML =
+    (ALOQA.telefon ? `<a href="tel:${esc(ALOQA.telefon.replace(/\s/g, ""))}">${esc(ALOQA.telefon)}</a>` : "") +
+    (ALOQA.telegram ? `<a href="${esc(ALOQA.telegram)}" target="_blank" rel="noreferrer">Telegram</a>` : "") +
+    (ALOQA.manzil ? `<span>${esc(ALOQA.manzil)}</span>` : "");
+}
+
+const savatOch = (h) => { $("savat").classList.toggle("ochiq", h); $("parda").classList.toggle("korinadi", h); };
+
+$("qidiruv").addEventListener("input", (e) => { qidiruv = e.target.value; chizRoyxat(); });
+$("kategoriyalar").addEventListener("click", (e) => { const k = e.target.dataset.k; if (k) { kategoriya = k; chizKategoriya(); chizRoyxat(); } });
+$("royxat").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-qosh]"); if (!b) return;
+  const id = Number(b.dataset.qosh), bor = savat.find((q) => q.id === id);
+  bor ? bor.soni++ : savat.push({ id, soni: 1 });
+  saqla(); chizSavat(); savatOch(true);
+});
+$("savatIchi").addEventListener("click", (e) => {
+  const om = e.target.closest("[data-om]"), och = e.target.closest("[data-och]");
+  if (om) { const q = savat.find((x) => x.id === Number(om.dataset.om)); q.soni += Number(om.dataset.f); savat = savat.filter((x) => x.soni > 0); }
+  else if (och) savat = savat.filter((x) => x.id !== Number(och.dataset.och));
+  else return;
+  saqla(); chizSavat();
+});
+$("savatTugma").addEventListener("click", () => savatOch(true));
+$("yopish").addEventListener("click", () => savatOch(false));
+$("parda").addEventListener("click", () => savatOch(false));
+
+$("yil").textContent = new Date().getFullYear();
+chizKategoriya(); chizRoyxat(); chizSavat(); chizAloqa();
+</script>
+</body>
+</html>

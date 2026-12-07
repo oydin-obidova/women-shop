@@ -2,6 +2,7 @@
   {
     "id": 1,
     "nom": "Qizil atlas ko‘ylak",
+    "narx": 650000,
     "kategoriya": "Ko‘ylaklar",
     "rasm": "atlas-koylak.svg",
     "tavsif": "Yumshoq atlas mato, beli yopishgan, midi uzunlikda."
@@ -9,6 +10,7 @@
   {
     "id": 2,
     "nom": "Krem ipak bluzka",
+    "narx": 420000,
     "kategoriya": "Bluzkalar",
     "rasm": "ipak-bluzka.svg",
     "tavsif": "Yengil ipak mato, uzun yeng, tugmali."
@@ -16,8 +18,57 @@
   {
     "id": 3,
     "nom": "Bordo charm sumka",
+    "narx": 580000,
     "kategoriya": "Aksessuarlar",
     "rasm": "charm-sumka.svg",
     "tavsif": "Kichik o‘lchamdagi charm sumka, yelka tasmasi bilan."
+  },
+  {
+    "id": 4,
+    "nom": "Pushti shifon ko‘ylak",
+    "narx": 590000,
+    "kategoriya": "Ko‘ylaklar",
+    "rasm": "shifon-koylak.svg",
+    "tavsif": "Yengil shifon mato, nozik naqshli, bahor va yoz uchun."
+  },
+  {
+    "id": 5,
+    "nom": "Oq klassik kostyum",
+    "narx": 890000,
+    "kategoriya": "Kostyumlar",
+    "rasm": "klassik-kostyum.svg",
+    "tavsif": "Ikki qismli to‘plam: pidjak va shim, ofis hamda tadbirlar uchun."
+  },
+  {
+    "id": 6,
+    "nom": "Qora lak tufli",
+    "narx": 480000,
+    "kategoriya": "Poyabzallar",
+    "rasm": "qora-tufli.svg",
+    "tavsif": "Qulay o‘rtacha poshna, nafis uchli bichim."
+  },
+  {
+    "id": 7,
+    "nom": "Marvaridli sirg‘a va marjon",
+    "narx": 240000,
+    "kategoriya": "Aksessuarlar",
+    "rasm": "marvarid-taqinchoq.svg",
+    "tavsif": "Nafis marvarid ko‘rinishidagi taqinchoqlar to‘plami."
+  },
+  {
+    "id": 8,
+    "nom": "Qaymoqrang kashmir sviter",
+    "narx": 460000,
+    "kategoriya": "Bluzkalar",
+    "rasm": "kashmir-sviter.svg",
+    "tavsif": "Issiq va mayin kashmir trikotaj, erkin bichim."
+  },
+  {
+    "id": 9,
+    "nom": "Bej rangli plash",
+    "narx": 950000,
+    "kategoriya": "Ustki kiyim",
+    "rasm": "bej-plash.svg",
+    "tavsif": "Kamarli klassik trençkot, bahor va kuz mavsumi uchun."
   }
 ]

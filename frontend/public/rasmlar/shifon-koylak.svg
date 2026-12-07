@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Pushti shifon ko‘ylak">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="shifon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7a8c4"/>
+      <stop offset="1" stop-color="#df6d96"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="430" r="265" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="850" rx="205" ry="24" fill="#efc3d2" opacity="0.75"/>
+  <path d="M352 246 L312 260 L256 384 L306 402 L322 336 L316 444 L196 776 C192 790 212 802 234 800 L566 800 C588 802 608 790 604 776 L484 444 L478 336 L494 402 L544 384 L488 260 L448 246 C430 278 370 278 352 246 Z" fill="url(#shifon)"/>
+  <path d="M316 444 L484 444 L490 468 L310 468 Z" fill="#b3123f" opacity="0.85"/>
+  <path d="M350 472 C336 584 316 692 300 794" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.35" stroke-linecap="round"/>
+  <path d="M400 472 C400 584 400 692 400 796" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.35" stroke-linecap="round"/>
+  <path d="M450 472 C464 584 484 692 500 794" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.35" stroke-linecap="round"/>
+  <circle cx="336" cy="590" r="8" fill="#fff5f8" opacity="0.75"/>
+  <circle cx="456" cy="638" r="9" fill="#fff5f8" opacity="0.75"/>
+  <circle cx="382" cy="706" r="7" fill="#fff5f8" opacity="0.75"/>
+</svg>

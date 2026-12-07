@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Oq klassik kostyum">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="oq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#efe8ea"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="430" r="265" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="862" rx="188" ry="22" fill="#efc3d2" opacity="0.75"/>
+  <path d="M324 522 L476 522 L500 842 L416 842 L400 626 L384 842 L300 842 Z" fill="url(#oq)" stroke="#dfd1d6" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M338 228 L272 260 L248 518 L296 524 L314 352 L310 554 L490 554 L486 352 L504 524 L552 518 L528 260 L462 228 L400 328 Z" fill="url(#oq)" stroke="#dfd1d6" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M338 228 L364 316 L400 328 L374 236 Z" fill="#f8f2f4" stroke="#dfd1d6" stroke-width="3"/>
+  <path d="M462 228 L436 316 L400 328 L426 236 Z" fill="#f8f2f4" stroke="#dfd1d6" stroke-width="3"/>
+  <circle cx="384" cy="410" r="7" fill="#b3123f"/>
+  <circle cx="384" cy="466" r="7" fill="#b3123f"/>
+</svg>

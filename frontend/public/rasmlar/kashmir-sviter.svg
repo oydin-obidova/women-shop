@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Qaymoqrang kashmir sviter">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="kashmir" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7efe5"/>
+      <stop offset="1" stop-color="#e3d2bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="430" r="262" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="792" rx="190" ry="24" fill="#efc3d2" opacity="0.75"/>
+  <path d="M342 238 L458 238 L454 274 L528 308 L580 568 L520 580 L488 414 L496 736 L304 736 L312 414 L280 580 L220 568 L272 308 L346 274 Z" fill="url(#kashmir)" stroke="#d3beaa" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="342" y="232" width="116" height="44" rx="12" fill="#efe3d6" stroke="#d3beaa" stroke-width="4"/>
+  <rect x="304" y="704" width="192" height="34" rx="6" fill="#decab5"/>
+  <path d="M348 330 L348 690 M400 330 L400 690 M452 330 L452 690" stroke="#d3beaa" stroke-width="3" stroke-dasharray="10 10" opacity="0.7"/>
+</svg>

@@ -69,11 +69,12 @@ main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 0; }
 .karta-kategoriya { margin: 0 0 4px; font-size: 12px; color: var(--matn-och); }
 .karta h3 { margin: 0 0 6px; font-family: var(--sarlavha); font-size: 17px; line-height: 1.3; }
 .karta-tavsif { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: var(--matn-och); }
-.karta-past { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.karta-past strong { color: var(--qizil); font-size: 15px; }
-.karta-past button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--qizil); color: var(--oq); display: grid; place-items: center; }
-.karta-past button:hover:not(:disabled) { background: var(--qizil-toq); }
-.karta-past button:disabled { background: var(--chiziq); cursor: not-allowed; }
+.karta-past { margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.karta-narx { color: var(--qizil); font-size: 16px; font-weight: 700; }
+.karta-savat-tugma { width: 100%; min-height: 40px; padding: 9px 14px; border: 0; border-radius: 999px; background: var(--qizil); color: var(--oq); display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600; transition: background .2s; }
+.karta-savat-tugma b { min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center; border-radius: 999px; background: var(--pushti); color: var(--qizil-toq); font-size: 12px; }
+.karta-savat-tugma:hover:not(:disabled) { background: var(--qizil-toq); }
+.karta-savat-tugma:disabled { background: var(--chiziq); color: var(--matn-och); cursor: not-allowed; }
 
 .bosh-holat { text-align: center; padding: 56px 24px; background: var(--oq); border: 2px dashed var(--pushti); border-radius: 20px; }
 .bosh-holat h3 { font-family: var(--sarlavha); font-size: 22px; margin: 0 0 8px; color: var(--qizil-toq); }
@@ -171,12 +172,23 @@ main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 0; }
 <script>
 // ===== Ma’lumotlar: shu yerga yozing (frontend/src/ dagi json fayllarga mos) =====
 // Mahsulot: { id: 1, nom: "Nomi", narx: 3900000, kategoriya: "Kategoriya", rasm: "fayl.jpg", tavsif: "Ixtiyoriy" }
-// Rasmlar: frontend/public/rasmlar/ ichida; bu yerda yo‘l: "frontend/public/rasmlar/fayl.jpg"
-const MAHSULOTLAR = [];
+// Rasmlar: frontend/public/rasmlar/ ichida; bu yerda yo‘l: "../frontend/public/rasmlar/fayl.jpg"
+const MAHSULOTLAR = [
+  { id: 1, nom: "Qizil atlas ko‘ylak", narx: 650000, kategoriya: "Ko‘ylaklar", rasm: "atlas-koylak.svg", tavsif: "Yumshoq atlas mato, beli yopishgan, midi uzunlikda." },
+  { id: 2, nom: "Krem ipak bluzka", narx: 420000, kategoriya: "Bluzkalar", rasm: "ipak-bluzka.svg", tavsif: "Yengil ipak mato, uzun yeng, tugmali." },
+  { id: 3, nom: "Bordo charm sumka", narx: 580000, kategoriya: "Aksessuarlar", rasm: "charm-sumka.svg", tavsif: "Kichik o‘lchamdagi charm sumka, yelka tasmasi bilan." },
+  { id: 4, nom: "Pushti shifon ko‘ylak", narx: 590000, kategoriya: "Ko‘ylaklar", rasm: "shifon-koylak.svg", tavsif: "Yengil shifon mato, nozik naqshli, bahor va yoz uchun." },
+  { id: 5, nom: "Oq klassik kostyum", narx: 890000, kategoriya: "Kostyumlar", rasm: "klassik-kostyum.svg", tavsif: "Ikki qismli to‘plam: pidjak va shim, ofis hamda tadbirlar uchun." },
+  { id: 6, nom: "Qora lak tufli", narx: 480000, kategoriya: "Poyabzallar", rasm: "qora-tufli.svg", tavsif: "Qulay o‘rtacha poshna, nafis uchli bichim." },
+  { id: 7, nom: "Marvaridli sirg‘a va marjon", narx: 240000, kategoriya: "Aksessuarlar", rasm: "marvarid-taqinchoq.svg", tavsif: "Nafis marvarid ko‘rinishidagi taqinchoqlar to‘plami." },
+  { id: 8, nom: "Qaymoqrang kashmir sviter", narx: 460000, kategoriya: "Bluzkalar", rasm: "kashmir-sviter.svg", tavsif: "Issiq va mayin kashmir trikotaj, erkin bichim." },
+  { id: 9, nom: "Bej rangli plash", narx: 950000, kategoriya: "Ustki kiyim", rasm: "bej-plash.svg", tavsif: "Kamarli klassik trençkot, bahor va kuz mavsumi uchun." }
+];
 const ALOQA = { telefon: "", telegram: "", manzil: "" };
 // ================================================================================
 
-const RASM_YOLI = "frontend/public/rasmlar/";
+const RASM_YOLI = "../frontend/public/rasmlar/";
+const rasmSrc = (rasm) => (!rasm ? "" : /^(https?:\/\/|data:|\/|\.\.)/i.test(rasm) ? rasm : RASM_YOLI + rasm);
 const KALIT = "womens-shop-savat-preview";
 let qidiruv = "", kategoriya = "Hammasi", savat = [];
 try { const v = JSON.parse(localStorage.getItem(KALIT)); if (Array.isArray(v)) savat = v; } catch (e) {}
@@ -206,17 +218,24 @@ function chizRoyxat() {
     $("royxat").innerHTML = `<div class="bosh-holat"><h3>${bosh ? "Katalog hozircha bo‘sh" : "Mahsulot topilmadi"}</h3><p>${bosh ? "Mahsulotlar qo‘shilgach, shu yerda ko‘rinadi." : "Boshqa nom yoki kategoriya bilan qidirib ko‘ring."}</p></div>`;
     return;
   }
-  $("royxat").innerHTML = `<div class="mahsulot-setka">` + r.map((m) => `
+  $("royxat").innerHTML = `<div class="mahsulot-setka">` + r.map((m) => {
+    const savatda = savat.find((q) => q.id === m.id);
+    const soni = savatda ? savatda.soni : 0;
+    return `
     <article class="karta">
-      <div class="karta-rasm">${m.rasm ? `<img src="${RASM_YOLI}${esc(m.rasm)}" alt="${esc(m.nom)}" loading="lazy">` : "<span>Rasm yo‘q</span>"}</div>
+      <div class="karta-rasm">${m.rasm ? `<img src="${esc(rasmSrc(m.rasm))}" alt="${esc(m.nom)}" loading="lazy">` : "<span>Rasm yo‘q</span>"}</div>
       <div class="karta-malumot">
         ${m.kategoriya ? `<p class="karta-kategoriya">${esc(m.kategoriya)}</p>` : ""}
         <h3>${esc(m.nom)}</h3>
         ${m.tavsif ? `<p class="karta-tavsif">${esc(m.tavsif)}</p>` : ""}
-        <div class="karta-past"><strong>${m.narx ? narx(m.narx) : "Narx kiritilmagan"}</strong>
-          <button data-qosh="${m.id}" ${m.narx ? "" : "disabled"} aria-label="Savatga qo‘shish" title="Savatga qo‘shish">+</button></div>
+        <div class="karta-past"><strong class="karta-narx">${m.narx ? narx(m.narx) : "Narx kiritilmagan"}</strong>
+          <button type="button" class="karta-savat-tugma" data-qosh="${m.id}" ${m.narx ? "" : "disabled"} aria-label="${esc(m.nom)} savatga qo‘shish">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span>Savatga qo‘shish</span>${soni > 0 ? `<b>${soni}</b>` : ""}
+          </button></div>
       </div>
-    </article>`).join("") + `</div>`;
+    </article>`;
+  }).join("") + `</div>`;
 }
 
 function chizSavat() {
@@ -225,7 +244,7 @@ function chizSavat() {
   if (!qat.length) { $("savatIchi").innerHTML = `<p class="savat-bosh-matn">Savat bo‘sh. Katalogdan mahsulot tanlang.</p>`; return; }
   const jami = qat.reduce((s, q) => s + q.soni * q.m.narx, 0);
   $("savatIchi").innerHTML = `<ul class="savat-royxat">` + qat.map(({ m, soni }) => `
-    <li><div class="savat-rasm">${m.rasm ? `<img src="${RASM_YOLI}${esc(m.rasm)}" alt="">` : ""}</div>
+    <li><div class="savat-rasm">${m.rasm ? `<img src="${esc(rasmSrc(m.rasm))}" alt="">` : ""}</div>
       <div class="savat-info"><strong>${esc(m.nom)}</strong><span>${narx(m.narx)}</span>
         <div class="soni"><button data-om="${m.id}" data-f="-1" aria-label="Kamaytirish">−</button><b>${soni}</b><button data-om="${m.id}" data-f="1" aria-label="Ko‘paytirish">+</button></div></div>
       <button class="ikon-tugma" data-och="${m.id}" aria-label="O‘chirish">🗑</button></li>`).join("") + `</ul>
@@ -248,14 +267,14 @@ $("royxat").addEventListener("click", (e) => {
   const b = e.target.closest("[data-qosh]"); if (!b) return;
   const id = Number(b.dataset.qosh), bor = savat.find((q) => q.id === id);
   bor ? bor.soni++ : savat.push({ id, soni: 1 });
-  saqla(); chizSavat(); savatOch(true);
+  saqla(); chizRoyxat(); chizSavat(); savatOch(true);
 });
 $("savatIchi").addEventListener("click", (e) => {
   const om = e.target.closest("[data-om]"), och = e.target.closest("[data-och]");
   if (om) { const q = savat.find((x) => x.id === Number(om.dataset.om)); q.soni += Number(om.dataset.f); savat = savat.filter((x) => x.soni > 0); }
   else if (och) savat = savat.filter((x) => x.id !== Number(och.dataset.och));
   else return;
-  saqla(); chizSavat();
+  saqla(); chizRoyxat(); chizSavat();
 });
 $("savatTugma").addEventListener("click", () => savatOch(true));
 $("yopish").addEventListener("click", () => savatOch(false));

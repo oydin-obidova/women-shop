@@ -1,12 +1,15 @@
 import { ShoppingBag } from 'lucide-react'
 import { narxFormat } from '../utils/narx.js'
+import { rasmManzili } from '../utils/rasm.js'
 
-export default function MahsulotKartasi({ mahsulot, qoshish }) {
+export default function MahsulotKartasi({ mahsulot, qoshish, savatdagiSoni = 0 }) {
+  const rasmSrc = rasmManzili(mahsulot.rasm)
+
   return (
     <article className="karta">
       <div className="karta-rasm">
-        {mahsulot.rasm ? (
-          <img src={`/rasmlar/${mahsulot.rasm}`} alt={mahsulot.nom} loading="lazy" />
+        {rasmSrc ? (
+          <img src={rasmSrc} alt={mahsulot.nom} loading="lazy" />
         ) : (
           <span>Rasm yo‘q</span>
         )}
@@ -16,14 +19,19 @@ export default function MahsulotKartasi({ mahsulot, qoshish }) {
         <h3>{mahsulot.nom}</h3>
         {mahsulot.tavsif && <p className="karta-tavsif">{mahsulot.tavsif}</p>}
         <div className="karta-past">
-          <strong>{mahsulot.narx ? narxFormat(mahsulot.narx) : 'Narx kiritilmagan'}</strong>
+          <strong className="karta-narx">
+            {mahsulot.narx ? narxFormat(mahsulot.narx) : 'Narx kiritilmagan'}
+          </strong>
           <button
+            type="button"
+            className="karta-savat-tugma"
             onClick={() => qoshish(mahsulot.id)}
             disabled={!mahsulot.narx}
             aria-label={`${mahsulot.nom} savatga qo‘shish`}
-            title="Savatga qo‘shish"
           >
-            <ShoppingBag size={18} />
+            <ShoppingBag size={17} aria-hidden="true" />
+            <span>Savatga qo‘shish</span>
+            {savatdagiSoni > 0 && <b>{savatdagiSoni}</b>}
           </button>
         </div>
       </div>

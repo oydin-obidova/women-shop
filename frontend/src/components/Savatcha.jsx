@@ -1,5 +1,6 @@
 import { X, Minus, Plus, Trash2 } from 'lucide-react'
 import { narxFormat } from '../utils/narx.js'
+import { rasmManzili } from '../utils/rasm.js'
 
 export default function Savatcha({ ochiq, yopish, qatorlar, jami, ozgartir, ochirish, aloqa }) {
   return (
@@ -18,7 +19,7 @@ export default function Savatcha({ ochiq, yopish, qatorlar, jami, ozgartir, ochi
             {qatorlar.map(({ mahsulot, soni }) => (
               <li key={mahsulot.id}>
                 <div className="savat-rasm">
-                  {mahsulot.rasm && <img src={`/rasmlar/${mahsulot.rasm}`} alt="" />}
+                  {mahsulot.rasm && <img src={rasmManzili(mahsulot.rasm)} alt="" />}
                 </div>
                 <div className="savat-info">
                   <strong>{mahsulot.nom}</strong>

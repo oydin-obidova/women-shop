@@ -102,6 +102,7 @@ export default function App() {
             qidiruvBor={qidiruv !== '' || kategoriya !== 'Hammasi'}
             tozalash={tozalash}
             qoshish={qoshish}
+            savat={savat}
           />
         </section>
       </main>

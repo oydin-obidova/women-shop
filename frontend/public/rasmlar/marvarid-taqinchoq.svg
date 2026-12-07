@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Marvaridli sirg‘a va marjon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <radialGradient id="marvarid" cx="35%" cy="30%" r="65%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#f7ebe4"/>
+      <stop offset="1" stop-color="#dec5ba"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="460" r="258" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="790" rx="184" ry="22" fill="#efc3d2" opacity="0.75"/>
+  <path d="M258 340 C286 588 514 588 542 340" stroke="#d8b25e" stroke-width="6" fill="none"/>
+  <circle cx="284" cy="420" r="17" fill="url(#marvarid)"/>
+  <circle cx="316" cy="470" r="19" fill="url(#marvarid)"/>
+  <circle cx="356" cy="506" r="22" fill="url(#marvarid)"/>
+  <circle cx="400" cy="520" r="25" fill="url(#marvarid)"/>
+  <circle cx="444" cy="506" r="22" fill="url(#marvarid)"/>
+  <circle cx="484" cy="470" r="19" fill="url(#marvarid)"/>
+  <circle cx="516" cy="420" r="17" fill="url(#marvarid)"/>
+  <circle cx="318" cy="642" r="10" fill="#d8b25e"/>
+  <circle cx="318" cy="686" r="24" fill="url(#marvarid)"/>
+  <circle cx="482" cy="642" r="10" fill="#d8b25e"/>
+  <circle cx="482" cy="686" r="24" fill="url(#marvarid)"/>
+</svg>

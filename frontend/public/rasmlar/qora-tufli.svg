@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Qora lak tufli">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="tufli" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a1c26"/>
+      <stop offset="1" stop-color="#19080e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="470" r="258" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="760" rx="224" ry="24" fill="#efc3d2" opacity="0.8"/>
+  <path d="M222 464 C246 530 302 620 400 634 C462 642 528 634 590 662 C622 676 632 706 600 718 C544 732 456 726 392 702 C316 672 284 584 260 554 L250 722 L214 722 L222 464 Z" fill="url(#tufli)"/>
+  <path d="M254 482 C292 554 342 604 420 618 C474 628 532 630 578 652 C522 652 446 644 390 616 C330 584 288 538 254 482 Z" fill="#b3123f" opacity="0.65"/>
+  <path d="M474 668 C518 672 560 678 594 692" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.28" stroke-linecap="round"/>
+</svg>

@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Route, Routes, useLocation } from 'react-router'
 import Header from './components/Header.jsx'
-import Hero from './components/Hero.jsx'
-import Filtr from './components/Filtr.jsx'
-import MahsulotlarRoyxati from './components/MahsulotlarRoyxati.jsx'
-import Savatcha from './components/Savatcha.jsx'
 import Footer from './components/Footer.jsx'
+import BoshSahifa from './pages/BoshSahifa.jsx'
+import KatalogSahifa from './pages/KatalogSahifa.jsx'
+import MahsulotSahifa from './pages/MahsulotSahifa.jsx'
+import SavatSahifa from './pages/SavatSahifa.jsx'
+import BuyurtmaSahifa from './pages/BuyurtmaSahifa.jsx'
+import TopilmadiSahifa from './pages/TopilmadiSahifa.jsx'
 import mahsulotlar from './mahsulotlar.json'
 import aloqa from './malumot.json'
 
@@ -20,10 +23,14 @@ function savatniOqish() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
   const [qidiruv, setQidiruv] = useState('')
   const [kategoriya, setKategoriya] = useState('Hammasi')
   const [savat, setSavat] = useState(savatniOqish)
-  const [savatOchiq, setSavatOchiq] = useState(false)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   useEffect(() => {
     try { localStorage.setItem(KALIT, JSON.stringify(savat)) } catch { /* ruxsat yo‘q */ }
@@ -59,7 +66,6 @@ export default function App() {
         ? eski.map((q) => (q.id === id ? { ...q, soni: q.soni + 1 } : q))
         : [...eski, { id, soni: 1 }],
     )
-    setSavatOchiq(true)
   }
   function ozgartir(id, farq) {
     setSavat((eski) =>
@@ -68,6 +74,9 @@ export default function App() {
   }
   function ochirish(id) {
     setSavat((eski) => eski.filter((q) => q.id !== id))
+  }
+  function savatniTozala() {
+    setSavat([])
   }
   function tozalash() {
     setQidiruv('')
@@ -80,42 +89,71 @@ export default function App() {
         qidiruv={qidiruv}
         setQidiruv={setQidiruv}
         savatSoni={savatSoni}
-        savatniOchish={() => setSavatOchiq(true)}
       />
       <main>
-        <Hero />
-        <section className="katalog" id="katalog">
-          <div className="katalog-bosh">
-            <h2>Katalog</h2>
-            <span>{korinadigan.length} ta mahsulot</span>
-          </div>
-          <Filtr
-            qidiruv={qidiruv}
-            setQidiruv={setQidiruv}
-            kategoriyalar={kategoriyalar}
-            kategoriya={kategoriya}
-            setKategoriya={setKategoriya}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <BoshSahifa
+                mahsulotlar={mahsulotlar}
+                qoshish={qoshish}
+                savat={savat}
+              />
+            }
           />
-          <MahsulotlarRoyxati
-            mahsulotlar={korinadigan}
-            bosh={mahsulotlar.length === 0}
-            qidiruvBor={qidiruv !== '' || kategoriya !== 'Hammasi'}
-            tozalash={tozalash}
-            qoshish={qoshish}
-            savat={savat}
+          <Route
+            path="/katalog"
+            element={
+              <KatalogSahifa
+                mahsulotlar={korinadigan}
+                bosh={mahsulotlar.length === 0}
+                qidiruv={qidiruv}
+                setQidiruv={setQidiruv}
+                kategoriyalar={kategoriyalar}
+                kategoriya={kategoriya}
+                setKategoriya={setKategoriya}
+                tozalash={tozalash}
+                qoshish={qoshish}
+                savat={savat}
+              />
+            }
           />
-        </section>
+          <Route
+            path="/mahsulot/:id"
+            element={
+              <MahsulotSahifa
+                mahsulotlar={mahsulotlar}
+                qoshish={qoshish}
+                savat={savat}
+              />
+            }
+          />
+          <Route
+            path="/savat"
+            element={
+              <SavatSahifa
+                qatorlar={qatorlar}
+                jami={jami}
+                ozgartir={ozgartir}
+                ochirish={ochirish}
+              />
+            }
+          />
+          <Route
+            path="/buyurtma"
+            element={
+              <BuyurtmaSahifa
+                qatorlar={qatorlar}
+                jami={jami}
+                savatniTozala={savatniTozala}
+              />
+            }
+          />
+          <Route path="*" element={<TopilmadiSahifa />} />
+        </Routes>
       </main>
       <Footer aloqa={aloqa} />
-      <Savatcha
-        ochiq={savatOchiq}
-        yopish={() => setSavatOchiq(false)}
-        qatorlar={qatorlar}
-        jami={jami}
-        ozgartir={ozgartir}
-        ochirish={ochirish}
-        aloqa={aloqa}
-      />
     </div>
   )
 }

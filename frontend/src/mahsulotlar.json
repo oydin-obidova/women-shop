@@ -5,7 +5,8 @@
     "narx": 650000,
     "kategoriya": "Ko‘ylaklar",
     "rasm": "atlas-koylak.svg",
-    "tavsif": "Yumshoq atlas mato, beli yopishgan, midi uzunlikda."
+    "tavsif": "Yumshoq atlas mato, beli yopishgan, midi uzunlikda.",
+    "mashhur": true
   },
   {
     "id": 2,
@@ -13,7 +14,8 @@
     "narx": 420000,
     "kategoriya": "Bluzkalar",
     "rasm": "ipak-bluzka.svg",
-    "tavsif": "Yengil ipak mato, uzun yeng, tugmali."
+    "tavsif": "Yengil ipak mato, uzun yeng, tugmali.",
+    "mashhur": true
   },
   {
     "id": 3,
@@ -21,7 +23,8 @@
     "narx": 580000,
     "kategoriya": "Aksessuarlar",
     "rasm": "charm-sumka.svg",
-    "tavsif": "Kichik o‘lchamdagi charm sumka, yelka tasmasi bilan."
+    "tavsif": "Kichik o‘lchamdagi charm sumka, yelka tasmasi bilan.",
+    "mashhur": true
   },
   {
     "id": 4,
@@ -37,7 +40,8 @@
     "narx": 890000,
     "kategoriya": "Kostyumlar",
     "rasm": "klassik-kostyum.svg",
-    "tavsif": "Ikki qismli to‘plam: pidjak va shim, ofis hamda tadbirlar uchun."
+    "tavsif": "Ikki qismli to‘plam: pidjak va shim, ofis hamda tadbirlar uchun.",
+    "mashhur": true
   },
   {
     "id": 6,

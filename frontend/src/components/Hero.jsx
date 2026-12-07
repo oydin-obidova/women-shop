@@ -1,10 +1,12 @@
+import { Link } from 'react-router'
+
 export default function Hero() {
   return (
     <section className="hero">
       <div className="hero-matn">
         <h1>Ayollar uchun chiroyli tanlov</h1>
         <p>Kiyim, aksessuar va sovg‘alar bir joyda. Yoqqanini savatga qo‘shing.</p>
-        <a className="asosiy-tugma" href="#katalog">Katalogga o‘tish</a>
+        <Link className="asosiy-tugma" to="/katalog">Katalogga o‘tish</Link>
       </div>
       <div className="hero-shakl" aria-hidden="true">
         <span className="aylana a1" />

@@ -130,6 +130,10 @@ main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 24
 .mahsulot-savat-tugma:disabled { background: var(--chiziq); color: var(--matn-och); cursor: not-allowed; }
 .ikkilamchi-tugma { display: inline-block; padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--qizil); color: var(--qizil); font-weight: 600; transition: background .2s, color .2s; }
 .ikkilamchi-tugma:hover { background: var(--pushti-och); }
+.oxshash-bolim { margin-top: 48px; }
+.oxshash-bolim .mahsulot-setka { grid-template-columns: repeat(3, 1fr); }
+.buyurtma-raqam { margin: 8px 0 6px; font-size: 16px; color: var(--matn); }
+.buyurtma-raqam strong { color: var(--qizil); font-size: 18px; }
 
 .savat-sahifa-tarkib, .buyurtma-tarkib { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
 .savat-sahifa-royxat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -176,6 +180,7 @@ main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 24
   .hero { grid-template-columns: 1fr; min-height: 0; padding: 36px 24px; }
   .hero-shakl { display: none; }
   .mahsulot-setka { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .oxshash-bolim .mahsulot-setka { grid-template-columns: repeat(2, 1fr); }
   .savat-sahifa-qator { grid-template-columns: 64px 1fr; gap: 10px 12px; }
   .savat-sahifa-rasm { width: 64px; height: 80px; }
   .savat-sahifa-qator .soni, .savat-qator-summa, .ochirish-tugma { grid-column: 2; justify-self: start; }

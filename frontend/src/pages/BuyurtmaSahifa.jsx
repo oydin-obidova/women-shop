@@ -2,12 +2,16 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { narxFormat } from '../utils/narx.js'
 
+function buyurtmaRaqamYarat() {
+  return `WS-${Math.floor(100000 + Math.random() * 900000)}`
+}
+
 export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
   const [ism, setIsm] = useState('')
   const [telefon, setTelefon] = useState('+998 ')
   const [manzil, setManzil] = useState('')
   const [xatolar, setXatolar] = useState({})
-  const [yuborilganIsm, setYuborilganIsm] = useState('')
+  const [yuborilganBuyurtma, setYuborilganBuyurtma] = useState(null)
 
   function tekshir() {
     const yangiXatolar = {}
@@ -37,7 +41,9 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
     if (Object.keys(yangiXatolar).length > 0) return
 
     const tozaIsm = ism.trim()
+    const raqam = buyurtmaRaqamYarat()
     const buyurtma = {
+      raqam,
       ism: tozaIsm,
       telefon: telefon.replace(/\s+/g, ''),
       manzil: manzil.trim(),
@@ -53,14 +59,17 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
 
     console.log('Buyurtma:', buyurtma)
     savatniTozala()
-    setYuborilganIsm(tozaIsm)
+    setYuborilganBuyurtma({ ism: tozaIsm, raqam })
   }
 
-  if (yuborilganIsm) {
+  if (yuborilganBuyurtma) {
     return (
       <section className="sahifa-bolim">
         <div className="bosh-holat">
-          <h3>Rahmat, {yuborilganIsm}!</h3>
+          <h3>Rahmat, {yuborilganBuyurtma.ism}!</h3>
+          <p className="buyurtma-raqam">
+            Buyurtma raqamingiz: <strong>#{yuborilganBuyurtma.raqam}</strong>
+          </p>
           <p>Buyurtmangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz.</p>
           <div className="holat-tugma">
             <Link className="asosiy-tugma" to="/katalog">Katalogga qaytish</Link>

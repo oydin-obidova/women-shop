@@ -74,5 +74,53 @@
     "kategoriya": "Ustki kiyim",
     "rasm": "bej-plash.svg",
     "tavsif": "Kamarli klassik trençkot, bahor va kuz mavsumi uchun."
+  },
+  {
+    "id": 10,
+    "nom": "Qora baxmal ko‘ylak",
+    "narx": 720000,
+    "kategoriya": "Ko‘ylaklar",
+    "rasm": "baxmal-koylak.svg",
+    "tavsif": "Kechki tadbirlar uchun nafis qora baxmal ko‘ylak."
+  },
+  {
+    "id": 11,
+    "nom": "Moviy denim ko‘ylak",
+    "narx": 490000,
+    "kategoriya": "Ko‘ylaklar",
+    "rasm": "denim-koylak.svg",
+    "tavsif": "Kundalik kiyish uchun qulay belbog‘li jinsi ko‘ylak."
+  },
+  {
+    "id": 12,
+    "nom": "Zaytun rangli shoyi kofta",
+    "narx": 380000,
+    "kategoriya": "Bluzkalar",
+    "rasm": "shoyi-kofta.svg",
+    "tavsif": "Nafis shoyi mato, erkin va yengil bichim."
+  },
+  {
+    "id": 13,
+    "nom": "Qora klassik vodolazka",
+    "narx": 340000,
+    "kategoriya": "Bluzkalar",
+    "rasm": "qora-vodolazka.svg",
+    "tavsif": "Elastik paxta-kashmir aralashmali bazaviy vodolazka."
+  },
+  {
+    "id": 14,
+    "nom": "Oltin rangli soat",
+    "narx": 620000,
+    "kategoriya": "Aksessuarlar",
+    "rasm": "oltin-soat.svg",
+    "tavsif": "Nafis metall tasmali ayollar qo‘l soati."
+  },
+  {
+    "id": 15,
+    "nom": "Ipak ro‘mol",
+    "narx": 210000,
+    "kategoriya": "Aksessuarlar",
+    "rasm": "ipak-romol.svg",
+    "tavsif": "Gulli naqshli tabiiy ipak sharf-ro‘mol."
   }
 ]

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Qora baxmal ko‘ylak">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="baxmal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#371d28"/>
+      <stop offset="1" stop-color="#170a10"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="430" r="265" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="856" rx="196" ry="24" fill="#efc3d2" opacity="0.75"/>
+  <path d="M352 246 L310 264 L274 374 L318 394 L322 440 L238 806 L562 806 L478 440 L482 394 L526 374 L490 264 L448 246 L400 326 Z" fill="url(#baxmal)"/>
+  <path d="M322 436 L478 436 L484 464 L316 464 Z" fill="#b3123f"/>
+  <path d="M366 474 C354 584 340 692 332 798" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.16" stroke-linecap="round"/>
+  <path d="M434 474 C446 584 460 692 468 798" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.16" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Zaytun rangli shoyi kofta">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="zaytun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b9c6e"/>
+      <stop offset="1" stop-color="#5d6e44"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="430" r="262" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="792" rx="190" ry="24" fill="#efc3d2" opacity="0.75"/>
+  <path d="M348 250 L296 276 L246 530 L300 540 L330 400 L316 742 L484 742 L470 400 L500 540 L554 530 L504 276 L452 250 C432 292 368 292 348 250 Z" fill="url(#zaytun)"/>
+  <path d="M352 400 C346 510 342 630 344 736" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.22" stroke-linecap="round"/>
+  <path d="M448 400 C454 510 458 630 456 736" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.22" stroke-linecap="round"/>
+</svg>

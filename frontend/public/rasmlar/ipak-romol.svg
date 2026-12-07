@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Ipak ro‘mol">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="romol" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e34d7a"/>
+      <stop offset="1" stop-color="#b3123f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="460" r="258" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="810" rx="188" ry="22" fill="#efc3d2" opacity="0.75"/>
+  <path d="M210 300 L590 300 L400 740 Z" fill="url(#romol)" stroke="#8c0d31" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M244 322 L556 322 L400 692 Z" fill="none" stroke="#fde4eb" stroke-width="4" stroke-dasharray="14 10" opacity="0.8"/>
+  <circle cx="400" cy="436" r="34" fill="#fde4eb" opacity="0.85"/>
+  <circle cx="332" cy="382" r="16" fill="#f7c8d6" opacity="0.85"/>
+  <circle cx="468" cy="382" r="16" fill="#f7c8d6" opacity="0.85"/>
+  <circle cx="400" cy="542" r="18" fill="#f7c8d6" opacity="0.85"/>
+</svg>

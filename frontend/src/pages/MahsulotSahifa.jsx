@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ShoppingBag } from 'lucide-react'
+import MahsulotlarRoyxati from '../components/MahsulotlarRoyxati.jsx'
 import { narxFormat } from '../utils/narx.js'
 import { rasmManzili } from '../utils/rasm.js'
 
@@ -24,6 +25,9 @@ export default function MahsulotSahifa({ mahsulotlar, qoshish, savat }) {
   const rasmSrc = rasmManzili(mahsulot.rasm)
   const savatdagi = savat.find((q) => q.id === mahsulot.id)
   const savatdagiSoni = savatdagi ? savatdagi.soni : 0
+  const oxshash = mahsulotlar
+    .filter((m) => m.id !== mahsulot.id && m.kategoriya === mahsulot.kategoriya)
+    .slice(0, 3)
 
   return (
     <section className="sahifa-bolim">
@@ -71,6 +75,22 @@ export default function MahsulotSahifa({ mahsulotlar, qoshish, savat }) {
           </div>
         </div>
       </div>
+
+      {oxshash.length > 0 && (
+        <div className="oxshash-bolim">
+          <div className="katalog-bosh">
+            <h2>O‘xshash mahsulotlar</h2>
+            <Link className="katalog-havola" to="/katalog">Barchasi →</Link>
+          </div>
+          <MahsulotlarRoyxati
+            mahsulotlar={oxshash}
+            bosh={false}
+            qidiruvBor={false}
+            qoshish={qoshish}
+            savat={savat}
+          />
+        </div>
+      )}
     </section>
   )
 }

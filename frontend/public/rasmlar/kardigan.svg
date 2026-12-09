@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Kulrang kardigan">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="mato" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8a8a8"/>
+      <stop offset="1" stop-color="#7f7f7f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="470" r="260" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="800" rx="186" ry="24" fill="#efc3d2" opacity="0.75"/>
+  <path d="M330 268 L262 292 L232 560 L286 572 L300 420 L296 776 L386 776 L400 330 Z" fill="url(#mato)" stroke="#6d6d6d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M470 268 L538 292 L568 560 L514 572 L500 420 L504 776 L414 776 L400 330 Z" fill="url(#mato)" stroke="#6d6d6d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M330 268 C354 250 376 244 400 330 C424 244 446 250 470 268" fill="none" stroke="#6d6d6d" stroke-width="4"/>
+  <path d="M348 420 L348 770" stroke="#6d6d6d" stroke-width="3" opacity="0.6"/>
+  <path d="M452 420 L452 770" stroke="#6d6d6d" stroke-width="3" opacity="0.6"/>
+  <circle cx="368" cy="450" r="8" fill="#5c5c5c"/>
+  <circle cx="368" cy="520" r="8" fill="#5c5c5c"/>
+  <circle cx="368" cy="590" r="8" fill="#5c5c5c"/>
+  <circle cx="368" cy="660" r="8" fill="#5c5c5c"/>
+  <path d="M300 640 C318 664 342 664 356 648" stroke="#6d6d6d" stroke-width="4" fill="none" opacity="0.7"/>
+  <path d="M500 640 C482 664 458 664 444 648" stroke="#6d6d6d" stroke-width="4" fill="none" opacity="0.7"/>
+</svg>

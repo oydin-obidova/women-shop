@@ -12,6 +12,8 @@ export default function KatalogSahifa({
   tozalash,
   qoshish,
   savat,
+  reytinglar,
+  bahoBer,
 }) {
   return (
     <section className="katalog">
@@ -33,6 +35,8 @@ export default function KatalogSahifa({
         tozalash={tozalash}
         qoshish={qoshish}
         savat={savat}
+        reytinglar={reytinglar}
+        bahoBer={bahoBer}
       />
     </section>
   )

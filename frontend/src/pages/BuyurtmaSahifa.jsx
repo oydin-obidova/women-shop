@@ -47,9 +47,11 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
       ism: tozaIsm,
       telefon: telefon.replace(/\s+/g, ''),
       manzil: manzil.trim(),
-      mahsulotlar: qatorlar.map(({ mahsulot, soni }) => ({
+      mahsulotlar: qatorlar.map(({ mahsulot, soni, rang, razmer }) => ({
         id: mahsulot.id,
         nom: mahsulot.nom,
+        rang,
+        razmer,
         soni,
         narx: mahsulot.narx,
         summa: soni * mahsulot.narx,
@@ -149,12 +151,18 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
         <aside className="savat-xulosa">
           <h3>Tanlangan mahsulotlar</h3>
           <ul className="buyurtma-royxat">
-            {qatorlar.map(({ mahsulot, soni }) => (
-              <li key={mahsulot.id}>
-                <span>{mahsulot.nom} × {soni}</span>
-                <strong>{narxFormat(soni * mahsulot.narx)}</strong>
-              </li>
-            ))}
+            {qatorlar.map(({ kalit, mahsulot, soni, rang, razmer }) => {
+              const variant = [rang, razmer ? `${razmer} razmer` : ''].filter(Boolean).join(' · ')
+              return (
+                <li key={kalit}>
+                  <span>
+                    {mahsulot.nom}
+                    {variant ? ` (${variant})` : ''} × {soni}
+                  </span>
+                  <strong>{narxFormat(soni * mahsulot.narx)}</strong>
+                </li>
+              )
+            })}
           </ul>
           <div className="jami">
             <span>Jami</span>

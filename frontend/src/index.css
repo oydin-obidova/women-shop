@@ -10,6 +10,7 @@
   --matn-och: #85586a;
   --chiziq: #f3cfda;
   --oq: #ffffff;
+  --yulduz: #e0a400;
   --sarlavha: 'Playfair Display', Georgia, serif;
   --asosiy: 'Jost', system-ui, sans-serif;
 }
@@ -86,6 +87,23 @@ main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 24
 .karta-savat-tugma:hover:not(:disabled) { background: var(--qizil-toq); }
 .karta-savat-tugma:disabled { background: var(--chiziq); color: var(--matn-och); cursor: not-allowed; }
 
+/* Baholash */
+.reyting { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 8px; }
+.reyting-yulduzlar { display: inline-flex; align-items: center; gap: 1px; color: #e6d2d9; }
+.reyting-yulduzlar .toldi { color: var(--yulduz); }
+.reyting-yulduz { display: grid; place-items: center; padding: 0; border: 0; background: none; color: #e6d2d9; line-height: 0; }
+.reyting-yulduz svg { display: block; }
+.reyting-yulduz.toldi { color: var(--yulduz); }
+.reyting-matn { font-size: 12px; color: var(--matn-och); }
+
+/* Rang va razmer tanlash */
+.ranglar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.rang-dot { width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 2px solid var(--oq); box-shadow: 0 0 0 1px var(--chiziq); }
+.rang-dot.faol { box-shadow: 0 0 0 2px var(--qizil); }
+.razmerlar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.razmer-tugma { min-width: 30px; padding: 3px 7px; border: 1.5px solid var(--chiziq); border-radius: 8px; background: var(--oq); color: var(--matn-och); font-size: 12px; font-weight: 500; }
+.razmer-tugma.faol { border-color: var(--qizil); background: var(--pushti-och); color: var(--qizil-toq); }
+
 .bosh-holat { text-align: center; padding: 56px 24px; background: var(--oq); border: 2px dashed var(--pushti); border-radius: 20px; }
 .bosh-holat h3 { font-family: var(--sarlavha); font-size: 22px; margin: 0 0 8px; color: var(--qizil-toq); }
 .bosh-holat p { margin: 0; color: var(--matn-och); }
@@ -124,6 +142,15 @@ main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 24
 .mahsulot-malumot h1 { font-family: var(--sarlavha); font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 4px 0 14px; color: var(--qizil-toq); }
 .mahsulot-narx-katta { display: block; font-size: 24px; color: var(--qizil); margin-bottom: 18px; }
 .mahsulot-tavsif-katta { margin: 0 0 28px; font-size: 16px; line-height: 1.7; color: var(--matn-och); }
+.mahsulot-baho { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 18px; }
+.mahsulot-baho .reyting { margin: 0; }
+.mahsulot-baho .reyting-matn { font-size: 14px; }
+.tanlov { margin: 0 0 16px; display: flex; flex-direction: column; gap: 8px; }
+.tanlov-nom { font-size: 14px; color: var(--matn-och); }
+.tanlov-nom b { color: var(--matn); }
+.mahsulot-malumot .rang-dot { width: 26px; height: 26px; }
+.mahsulot-malumot .razmer-tugma { min-width: 38px; padding: 6px 11px; font-size: 14px; }
+.mahsulot-malumot .ranglar, .mahsulot-malumot .razmerlar { margin: 0; gap: 8px; }
 .mahsulot-amallar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .mahsulot-savat-tugma { display: inline-flex; align-items: center; gap: 10px; }
 .mahsulot-savat-tugma b { min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 999px; background: var(--pushti); color: var(--qizil-toq); font-size: 12px; }
@@ -142,6 +169,7 @@ main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 24
 .savat-sahifa-rasm img { width: 100%; height: 100%; object-fit: cover; }
 .savat-sahifa-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .savat-dona-narx { font-size: 13px; color: var(--matn-och); }
+.savat-variant { font-size: 12px; color: var(--matn-och); }
 .savat-qator-summa { color: var(--qizil); font-size: 16px; white-space: nowrap; }
 .ochirish-tugma { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--chiziq); border-radius: 999px; background: var(--fon); color: var(--qizil-toq); font-size: 13px; font-weight: 500; }
 .ochirish-tugma:hover { background: var(--pushti-och); border-color: var(--pushti); }
@@ -180,6 +208,7 @@ main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 24
   .hero { grid-template-columns: 1fr; min-height: 0; padding: 36px 24px; }
   .hero-shakl { display: none; }
   .mahsulot-setka { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .karta .razmer-tugma { min-width: 26px; padding: 2px 6px; font-size: 11px; }
   .oxshash-bolim .mahsulot-setka { grid-template-columns: repeat(2, 1fr); }
   .savat-sahifa-qator { grid-template-columns: 64px 1fr; gap: 10px 12px; }
   .savat-sahifa-rasm { width: 64px; height: 80px; }

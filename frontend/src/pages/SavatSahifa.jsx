@@ -22,10 +22,11 @@ export default function SavatSahifa({ qatorlar, jami, ozgartir, ochirish }) {
       ) : (
         <div className="savat-sahifa-tarkib">
           <ul className="savat-sahifa-royxat">
-            {qatorlar.map(({ mahsulot, soni }) => {
+            {qatorlar.map(({ kalit, mahsulot, soni, rang, razmer }) => {
               const rasmSrc = rasmManzili(mahsulot.rasm)
+              const variant = [rang, razmer ? `${razmer} razmer` : ''].filter(Boolean).join(' · ')
               return (
-                <li key={mahsulot.id} className="savat-sahifa-qator">
+                <li key={kalit} className="savat-sahifa-qator">
                   <Link className="savat-sahifa-rasm" to={`/mahsulot/${mahsulot.id}`}>
                     {rasmSrc && <img src={rasmSrc} alt={mahsulot.nom} />}
                   </Link>
@@ -34,6 +35,7 @@ export default function SavatSahifa({ qatorlar, jami, ozgartir, ochirish }) {
                     <Link className="karta-nom-havola" to={`/mahsulot/${mahsulot.id}`}>
                       <strong>{mahsulot.nom}</strong>
                     </Link>
+                    {variant && <span className="savat-variant">{variant}</span>}
                     <span className="savat-dona-narx">
                       {narxFormat(mahsulot.narx)} / dona
                     </span>
@@ -42,7 +44,7 @@ export default function SavatSahifa({ qatorlar, jami, ozgartir, ochirish }) {
                   <div className="soni">
                     <button
                       type="button"
-                      onClick={() => ozgartir(mahsulot.id, -1)}
+                      onClick={() => ozgartir(kalit, -1)}
                       aria-label="Kamaytirish"
                     >
                       <Minus size={14} />
@@ -50,7 +52,7 @@ export default function SavatSahifa({ qatorlar, jami, ozgartir, ochirish }) {
                     <b>{soni}</b>
                     <button
                       type="button"
-                      onClick={() => ozgartir(mahsulot.id, 1)}
+                      onClick={() => ozgartir(kalit, 1)}
                       aria-label="Ko‘paytirish"
                     >
                       <Plus size={14} />
@@ -64,7 +66,7 @@ export default function SavatSahifa({ qatorlar, jami, ozgartir, ochirish }) {
                   <button
                     type="button"
                     className="ochirish-tugma"
-                    onClick={() => ochirish(mahsulot.id)}
+                    onClick={() => ochirish(kalit)}
                   >
                     <Trash2 size={16} aria-hidden="true" />
                     <span>O‘chirish</span>

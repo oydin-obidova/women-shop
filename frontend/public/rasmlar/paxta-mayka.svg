@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Oq paxta mayka">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="mato" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eee9e4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="470" r="256" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="790" rx="176" ry="24" fill="#efc3d2" opacity="0.75"/>
+  <path d="M322 300 C346 278 372 270 400 270 C428 270 454 278 478 300 L548 334 L522 412 L482 392 L482 768 L318 768 L318 392 L278 412 L252 334 Z" fill="url(#mato)" stroke="#ded4cb" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M356 288 C372 316 428 316 444 288" stroke="#ded4cb" stroke-width="6" fill="none"/>
+  <path d="M318 392 C318 520 318 660 318 764" stroke="#ded4cb" stroke-width="3" opacity="0.8"/>
+  <path d="M482 392 C482 520 482 660 482 764" stroke="#ded4cb" stroke-width="3" opacity="0.8"/>
+  <path d="M330 700 L470 700" stroke="#ded4cb" stroke-width="3" opacity="0.5"/>
+</svg>

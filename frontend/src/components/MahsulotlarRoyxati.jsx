@@ -1,6 +1,15 @@
 import MahsulotKartasi from './MahsulotKartasi.jsx'
 
-export default function MahsulotlarRoyxati({ mahsulotlar, bosh, qidiruvBor, tozalash, qoshish, savat = [] }) {
+export default function MahsulotlarRoyxati({
+  mahsulotlar,
+  bosh,
+  qidiruvBor,
+  tozalash,
+  qoshish,
+  savat = [],
+  reytinglar = {},
+  bahoBer,
+}) {
   if (mahsulotlar.length === 0) {
     const boshKatalog = bosh && !qidiruvBor
     return (
@@ -15,16 +24,22 @@ export default function MahsulotlarRoyxati({ mahsulotlar, bosh, qidiruvBor, toza
       </div>
     )
   }
+
   return (
     <div className="mahsulot-setka">
       {mahsulotlar.map((m) => {
-        const savatdagi = savat.find((q) => q.id === m.id)
+        const savatdagiSoni = savat
+          .filter((q) => q.id === m.id)
+          .reduce((s, q) => s + q.soni, 0)
+
         return (
           <MahsulotKartasi
             key={m.id}
             mahsulot={m}
             qoshish={qoshish}
-            savatdagiSoni={savatdagi ? savatdagi.soni : 0}
+            savatdagiSoni={savatdagiSoni}
+            reyting={reytinglar[m.id]}
+            bahoBer={bahoBer}
           />
         )
       })}

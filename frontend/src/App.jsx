@@ -10,13 +10,29 @@ import BuyurtmaSahifa from './pages/BuyurtmaSahifa.jsx'
 import TopilmadiSahifa from './pages/TopilmadiSahifa.jsx'
 import mahsulotlar from './mahsulotlar.json'
 import aloqa from './malumot.json'
+import { savatKaliti } from './utils/savat.js'
+import { useReytinglar } from './utils/reyting.js'
 
 const KALIT = 'womens-shop-savat'
 
 function savatniOqish() {
   try {
     const v = JSON.parse(localStorage.getItem(KALIT))
-    return Array.isArray(v) ? v : []
+    if (!Array.isArray(v)) return []
+    return v
+      .filter((q) => q && q.id != null)
+      .map((q) => {
+        const id = Number(q.id)
+        const rang = q.rang || ''
+        const razmer = q.razmer || ''
+        return {
+          id,
+          rang,
+          razmer,
+          soni: Math.max(1, Number(q.soni) || 1),
+          kalit: q.kalit || savatKaliti({ id, rang, razmer }),
+        }
+      })
   } catch {
     return []
   }
@@ -27,6 +43,7 @@ export default function App() {
   const [qidiruv, setQidiruv] = useState('')
   const [kategoriya, setKategoriya] = useState('Hammasi')
   const [savat, setSavat] = useState(savatniOqish)
+  const { reytinglar, bahoBer } = useReytinglar()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -53,31 +70,37 @@ export default function App() {
   const qatorlar = useMemo(
     () =>
       savat
-        .map(({ id, soni }) => ({ mahsulot: mahsulotlar.find((m) => m.id === id), soni }))
+        .map((q) => ({ ...q, mahsulot: mahsulotlar.find((m) => m.id === q.id) }))
         .filter((q) => q.mahsulot && q.mahsulot.narx),
     [savat],
   )
   const savatSoni = qatorlar.reduce((s, q) => s + q.soni, 0)
   const jami = qatorlar.reduce((s, q) => s + q.soni * q.mahsulot.narx, 0)
 
-  function qoshish(id) {
+  function qoshish(id, rang = '', razmer = '') {
+    setSavat((eski) => {
+      const kalit = savatKaliti({ id, rang, razmer })
+      const bor = eski.find((q) => q.kalit === kalit)
+      return bor
+        ? eski.map((q) => (q.kalit === kalit ? { ...q, soni: q.soni + 1 } : q))
+        : [...eski, { kalit, id, rang, razmer, soni: 1 }]
+    })
+  }
+
+  function ozgartir(kalit, farq) {
     setSavat((eski) =>
-      eski.some((q) => q.id === id)
-        ? eski.map((q) => (q.id === id ? { ...q, soni: q.soni + 1 } : q))
-        : [...eski, { id, soni: 1 }],
+      eski.map((q) => (q.kalit === kalit ? { ...q, soni: q.soni + farq } : q)).filter((q) => q.soni > 0),
     )
   }
-  function ozgartir(id, farq) {
-    setSavat((eski) =>
-      eski.map((q) => (q.id === id ? { ...q, soni: q.soni + farq } : q)).filter((q) => q.soni > 0),
-    )
+
+  function ochirish(kalit) {
+    setSavat((eski) => eski.filter((q) => q.kalit !== kalit))
   }
-  function ochirish(id) {
-    setSavat((eski) => eski.filter((q) => q.id !== id))
-  }
+
   function savatniTozala() {
     setSavat([])
   }
+
   function tozalash() {
     setQidiruv('')
     setKategoriya('Hammasi')
@@ -99,6 +122,8 @@ export default function App() {
                 mahsulotlar={mahsulotlar}
                 qoshish={qoshish}
                 savat={savat}
+                reytinglar={reytinglar}
+                bahoBer={bahoBer}
               />
             }
           />
@@ -116,6 +141,8 @@ export default function App() {
                 tozalash={tozalash}
                 qoshish={qoshish}
                 savat={savat}
+                reytinglar={reytinglar}
+                bahoBer={bahoBer}
               />
             }
           />
@@ -126,6 +153,8 @@ export default function App() {
                 mahsulotlar={mahsulotlar}
                 qoshish={qoshish}
                 savat={savat}
+                reytinglar={reytinglar}
+                bahoBer={bahoBer}
               />
             }
           />

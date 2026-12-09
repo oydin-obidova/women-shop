@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Moviy jinsi shim">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4eb"/>
+      <stop offset="1" stop-color="#fff7fa"/>
+    </linearGradient>
+    <linearGradient id="denim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#587ea9"/>
+      <stop offset="1" stop-color="#3d5b7f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="520" r="248" fill="#f9d7e1"/>
+  <ellipse cx="400" cy="830" rx="180" ry="24" fill="#efc3d2" opacity="0.75"/>
+  <path d="M286 300 L514 300 L508 470 L494 812 L410 812 L400 548 L390 812 L306 812 L292 470 Z" fill="url(#denim)"/>
+  <rect x="286" y="300" width="228" height="40" rx="8" fill="#2f4866"/>
+  <circle cx="400" cy="320" r="9" fill="#d8b25e"/>
+  <path d="M306 360 C330 380 360 384 392 372" stroke="#9ec0e2" stroke-width="4" fill="none" opacity="0.7"/>
+  <path d="M494 360 C470 380 440 384 408 372" stroke="#9ec0e2" stroke-width="4" fill="none" opacity="0.7"/>
+  <path d="M400 372 L400 540" stroke="#9ec0e2" stroke-width="4" opacity="0.6"/>
+  <path d="M322 470 L302 790" stroke="#9ec0e2" stroke-width="4" opacity="0.45" fill="none"/>
+  <path d="M478 470 L498 790" stroke="#9ec0e2" stroke-width="4" opacity="0.45" fill="none"/>
+  <path d="M306 806 L410 806" stroke="#2f4866" stroke-width="6" opacity="0.5"/>
+  <path d="M390 806 L494 806" stroke="#2f4866" stroke-width="6" opacity="0.5"/>
+</svg>

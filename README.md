@@ -10,6 +10,9 @@ npm run dev
 ```
 Production build: `npm run build`
 
+Sayt GitHub Pages'da ham joylashadi: https://oydin-obidova.github.io/women-shop/
+(`main` ga har push qilinganda `.github/workflows/deploy-pages.yml` avtomatik build va deploy qiladi.)
+
 ## Mahsulot qo'shish
 `frontend/src/mahsulotlar.json` ga yozing, rasmni `frontend/public/rasmlar/` ga joylang:
 ```json

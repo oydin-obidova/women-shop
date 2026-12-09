@@ -208,6 +208,7 @@
   {
     "id": 16,
     "nom": "Binafsha rangli yubka",
+    "narx": 390000,
     "kategoriya": "Yubkalar",
     "rasm": "yubka.svg",
     "tavsif": "Yuqori bel, yumshoq burmali midi yubka.",
@@ -221,6 +222,7 @@
   {
     "id": 17,
     "nom": "Moviy jinsi shim",
+    "narx": 450000,
     "kategoriya": "Shimlar",
     "rasm": "jinsi-shim.svg",
     "tavsif": "Baland bel, to‘g‘ri bichimli klassik jinsi shim.",
@@ -234,6 +236,7 @@
   {
     "id": 18,
     "nom": "Oq paxta mayka",
+    "narx": 150000,
     "kategoriya": "Bluzkalar",
     "rasm": "paxta-mayka.svg",
     "tavsif": "100% paxta, kundalik kiyish uchun qulay mayka.",
@@ -247,6 +250,7 @@
   {
     "id": 19,
     "nom": "Yashil yozgi sandal",
+    "narx": 320000,
     "kategoriya": "Poyabzallar",
     "rasm": "yozgi-sandal.svg",
     "tavsif": "Yengil va qulay sandal, yozgi kunlar uchun.",
@@ -259,6 +263,7 @@
   {
     "id": 20,
     "nom": "Sariq gulli yozgi ko‘ylak",
+    "narx": 520000,
     "kategoriya": "Ko‘ylaklar",
     "rasm": "sariq-koylak.svg",
     "tavsif": "Yengil mato, mayda gulli naqsh, quyoshli kunlar uchun.",
@@ -272,6 +277,7 @@
   {
     "id": 21,
     "nom": "Kulrang kardigan",
+    "narx": 480000,
     "kategoriya": "Ustki kiyim",
     "rasm": "kardigan.svg",
     "tavsif": "Yumshoq trikotaj kardigan, tugmali va cho‘ntakli.",

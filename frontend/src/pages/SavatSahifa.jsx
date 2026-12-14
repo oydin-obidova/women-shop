@@ -7,7 +7,7 @@ import Tugma from '../components/Tugma.jsx'
 export default function SavatSahifa({ qatorlar, jami, ozgartir, ochirish }) {
   return (
     <section className="pt-3 pb-18">
-      <div className="mb-4 flex items-baseline justify-between gap-4">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
         <h2 className="font-sarlavha text-[34px] text-brend-toq">Savat</h2>
         <span className="text-sm text-matn-och">
           {qatorlar.reduce((s, q) => s + q.soni, 0)} ta mahsulot

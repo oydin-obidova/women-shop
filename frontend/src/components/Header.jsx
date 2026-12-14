@@ -2,13 +2,24 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { Heart, Search, ShoppingBag } from 'lucide-react'
 
 const havolaAsos =
-  'inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-pushti-och transition-colors hover:bg-oq/15 hover:text-oq sm:px-4 sm:text-[15px]'
+  'inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors sm:px-4 sm:text-[15px]'
 
 const belgiAsos =
   'relative h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 border-pushti text-oq transition-colors hover:bg-oq/10'
 
 const belgiSoni =
   'absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-pushti px-1 text-xs font-semibold text-brend-toq'
+
+const menyuBandlari = [
+  { to: '/', nom: 'Bosh sahifa', end: true },
+  { to: '/katalog', nom: 'Katalog' },
+  { to: '/aloqa', nom: 'Aloqa' },
+]
+
+const havolaSinf = ({ isActive }) =>
+  isActive
+    ? `${havolaAsos} bg-oq font-semibold text-brend-toq`
+    : `${havolaAsos} text-pushti-och hover:bg-oq/15 hover:text-oq`
 
 export default function Header({ qidiruv, setQidiruv, savatSoni, sevimliSoni = 0 }) {
   const location = useLocation()
@@ -32,24 +43,12 @@ export default function Header({ qidiruv, setQidiruv, savatSoni, sevimliSoni = 0
           Women’s shop
         </Link>
 
-        <nav className="order-2 hidden items-center gap-1 md:order-none md:flex" aria-label="Asosiy menyu">
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              isActive ? `${havolaAsos} bg-oq font-semibold text-brend-toq` : havolaAsos
-            }
-          >
-            Bosh sahifa
-          </NavLink>
-          <NavLink
-            to="/katalog"
-            className={({ isActive }) =>
-              isActive ? `${havolaAsos} bg-oq font-semibold text-brend-toq` : havolaAsos
-            }
-          >
-            Katalog
-          </NavLink>
+        <nav className="order-3 flex w-full flex-wrap items-center gap-1 md:order-none md:w-auto" aria-label="Asosiy menyu">
+          {menyuBandlari.map(({ to, nom, end }) => (
+            <NavLink key={to} to={to} end={end} className={havolaSinf}>
+              {nom}
+            </NavLink>
+          ))}
         </nav>
 
         <label className="order-4 flex h-12 w-full items-center gap-2 rounded-full bg-oq px-4 text-matn-och md:order-none md:ml-auto md:w-auto md:max-w-[380px] md:flex-1">
@@ -63,7 +62,7 @@ export default function Header({ qidiruv, setQidiruv, savatSoni, sevimliSoni = 0
           />
         </label>
 
-        <div className="order-3 ml-auto flex items-center gap-2 md:order-none md:ml-0">
+        <div className="order-2 ml-auto flex items-center gap-2 md:order-none md:ml-0">
           <Link
             className={`${belgiAsos} grid place-items-center`}
             to="/sevimlilar"

@@ -14,7 +14,7 @@ export default function SevimlilarSahifa({
 
   return (
     <section className="pt-14 pb-18">
-      <div className="mb-4 flex items-baseline justify-between gap-4">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
         <h2 className="font-sarlavha text-[34px] text-brend-toq">Sevimlilar</h2>
         <span className="text-sm text-matn-och">{tanlanganlar.length} ta mahsulot</span>
       </div>

@@ -9,6 +9,7 @@ import MahsulotSahifa from './pages/MahsulotSahifa.jsx'
 import SavatSahifa from './pages/SavatSahifa.jsx'
 import BuyurtmaSahifa from './pages/BuyurtmaSahifa.jsx'
 import SevimlilarSahifa from './pages/SevimlilarSahifa.jsx'
+import AloqaSahifa from './pages/AloqaSahifa.jsx'
 import TopilmadiSahifa from './pages/TopilmadiSahifa.jsx'
 import mahsulotlar from './mahsulotlar.json'
 import aloqa from './malumot.json'
@@ -226,6 +227,7 @@ export default function App() {
               />
             }
           />
+          <Route path="/aloqa" element={<AloqaSahifa aloqa={aloqa} />} />
           <Route path="*" element={<TopilmadiSahifa />} />
         </Routes>
       </main>

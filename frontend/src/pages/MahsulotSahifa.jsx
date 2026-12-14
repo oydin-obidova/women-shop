@@ -77,7 +77,7 @@ export default function MahsulotSahifa({
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           {mahsulot.kategoriya && <p className="mb-1 text-xs text-matn-och">{mahsulot.kategoriya}</p>}
           <h1 className="mt-1 mb-3 font-sarlavha text-[clamp(26px,4vw,38px)] leading-[1.15] text-brend-toq">
             {mahsulot.nom}
@@ -192,7 +192,7 @@ export default function MahsulotSahifa({
 
       {oxshash.length > 0 && (
         <div className="mt-12">
-          <div className="mb-4 flex items-baseline justify-between gap-4">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="font-sarlavha text-[34px] text-brend-toq">O‘xshash mahsulotlar</h2>
             <Link className="text-sm font-semibold text-brend hover:underline sm:text-[15px]" to="/katalog">
               Barchasi →
@@ -205,6 +205,8 @@ export default function MahsulotSahifa({
             qoshish={qoshish}
             savat={savat}
             reytinglar={reytinglar}
+            sevimlilar={sevimlilar}
+            sevimliAlmashtir={sevimliAlmashtir}
           />
         </div>
       )}

@@ -2,8 +2,8 @@ import { ArrowDownUp } from 'lucide-react'
 
 export const saralashTurlari = [
   { qiymat: 'standart', nom: 'Standart' },
-  { qiymat: 'arzon', nom: 'Narx: arzon → qimmat' },
-  { qiymat: 'qimmat', nom: 'Narx: qimmat → arzon' },
+  { qiymat: 'arzon', nom: 'Arzonidan' },
+  { qiymat: 'qimmat', nom: 'Qimmatidan' },
   { qiymat: 'nom', nom: 'Nom: A–Z' },
 ]
 
@@ -13,7 +13,7 @@ export default function Saralash({ qiymat, ozgartir }) {
       <ArrowDownUp size={16} aria-hidden="true" />
       <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">Saralash</span>
       <select
-        className="min-h-11 min-w-0 flex-1 cursor-pointer border-0 bg-transparent text-sm font-medium text-matn outline-none sm:flex-none"
+        className="min-w-0 flex-1 cursor-pointer border-0 bg-transparent py-2 text-sm font-medium text-matn outline-none sm:flex-none"
         value={qiymat}
         onChange={(e) => ozgartir(e.target.value)}
         aria-label="Mahsulotlarni saralash"

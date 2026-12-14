@@ -96,13 +96,13 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
   }
 
   const maydonSinf = (xato) =>
-    `h-12 rounded-xl border bg-fon px-4 text-matn outline-none transition-colors focus:border-brend ${
+    `h-12 w-full min-w-0 rounded-xl border bg-fon px-4 text-matn outline-none transition-colors focus:border-brend ${
       xato ? 'border-xato' : 'border-chiziq'
     }`
 
   return (
     <section className="pt-3 pb-18">
-      <div className="mb-4 flex items-baseline justify-between gap-4">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
         <h2 className="font-sarlavha text-[34px] text-brend-toq">Buyurtma berish</h2>
         <span className="text-sm text-matn-och">Jami: {narxFormat(jami)}</span>
       </div>
@@ -169,7 +169,7 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
               const variant = [rang, razmer ? `${razmer} razmer` : ''].filter(Boolean).join(' · ')
               return (
                 <li key={kalit} className="flex justify-between gap-3 text-sm">
-                  <span>
+                  <span className="min-w-0">
                     {mahsulot.nom}
                     {variant ? ` (${variant})` : ''} × {soni}
                   </span>

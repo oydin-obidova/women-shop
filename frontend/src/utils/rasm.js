@@ -1,6 +1,6 @@
 /**
  * Mahsulot rasmi uchun to‘liq manzil qaytaradi.
- * Mahalliy fayl nomi ("koylak.jpg") ham, to‘liq havola ("https://...") ham ishlaydi.
+ * Mahalliy fayl nomi ("koylak.webp") ham, to‘liq havola ("https://...") ham ishlaydi.
  * GitHub Pages kabi ichki papkada joylashganda ham to‘g‘ri yo‘l beradi.
  */
 export function rasmManzili(rasm, baza = `${import.meta.env.BASE_URL}rasmlar/`) {

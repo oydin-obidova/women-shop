@@ -2,18 +2,22 @@ import { useEffect, useMemo, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
+import Xabar from './components/Xabar.jsx'
 import BoshSahifa from './pages/BoshSahifa.jsx'
 import KatalogSahifa from './pages/KatalogSahifa.jsx'
 import MahsulotSahifa from './pages/MahsulotSahifa.jsx'
 import SavatSahifa from './pages/SavatSahifa.jsx'
 import BuyurtmaSahifa from './pages/BuyurtmaSahifa.jsx'
+import SevimlilarSahifa from './pages/SevimlilarSahifa.jsx'
 import TopilmadiSahifa from './pages/TopilmadiSahifa.jsx'
 import mahsulotlar from './mahsulotlar.json'
 import aloqa from './malumot.json'
 import { savatKaliti } from './utils/savat.js'
 import { useReytinglar } from './utils/reyting.js'
+import { useSevimlilar } from './utils/sevimlilar.js'
 
 const KALIT = 'womens-shop-savat'
+const XABAR_VAQTI = 2800
 
 function savatniOqish() {
   try {
@@ -43,7 +47,9 @@ export default function App() {
   const [qidiruv, setQidiruv] = useState('')
   const [kategoriya, setKategoriya] = useState('Hammasi')
   const [savat, setSavat] = useState(savatniOqish)
+  const [xabar, setXabar] = useState(null)
   const { reytinglar, bahoBer } = useReytinglar()
+  const { sevimlilar, almashtir } = useSevimlilar()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -52,6 +58,12 @@ export default function App() {
   useEffect(() => {
     try { localStorage.setItem(KALIT, JSON.stringify(savat)) } catch { /* ruxsat yo‘q */ }
   }, [savat])
+
+  useEffect(() => {
+    if (!xabar) return undefined
+    const taymer = setTimeout(() => setXabar(null), XABAR_VAQTI)
+    return () => clearTimeout(taymer)
+  }, [xabar])
 
   const kategoriyalar = useMemo(
     () => [...new Set(mahsulotlar.map((m) => m.kategoriya).filter(Boolean))],
@@ -85,6 +97,23 @@ export default function App() {
         ? eski.map((q) => (q.kalit === kalit ? { ...q, soni: q.soni + 1 } : q))
         : [...eski, { kalit, id, rang, razmer, soni: 1 }]
     })
+    const nom = mahsulotlar.find((m) => m.id === id)?.nom
+    if (nom) {
+      setXabar({
+        matn: `${nom} savatga qo‘shildi`,
+        havola: { to: '/savat', matn: 'Savat' },
+      })
+    }
+  }
+
+  function sevimliAlmashtir(id) {
+    const bor = sevimlilar.includes(id)
+    almashtir(id)
+    setXabar(
+      bor
+        ? { matn: 'Sevimlilardan olib tashlandi', havola: { to: '/sevimlilar', matn: 'Ko‘rish' } }
+        : { matn: 'Sevimlilarga qo‘shildi', havola: { to: '/sevimlilar', matn: 'Ko‘rish' } },
+    )
   }
 
   function ozgartir(kalit, farq) {
@@ -107,13 +136,14 @@ export default function App() {
   }
 
   return (
-    <div className="sahifa">
+    <div className="flex min-h-screen flex-col">
       <Header
         qidiruv={qidiruv}
         setQidiruv={setQidiruv}
         savatSoni={savatSoni}
+        sevimliSoni={sevimlilar.length}
       />
-      <main>
+      <main className="mx-auto w-full max-w-[1180px] flex-1 px-4 pt-5 sm:px-6 sm:pt-7">
         <Routes>
           <Route
             path="/"
@@ -123,7 +153,8 @@ export default function App() {
                 qoshish={qoshish}
                 savat={savat}
                 reytinglar={reytinglar}
-                bahoBer={bahoBer}
+                sevimlilar={sevimlilar}
+                sevimliAlmashtir={sevimliAlmashtir}
               />
             }
           />
@@ -142,7 +173,21 @@ export default function App() {
                 qoshish={qoshish}
                 savat={savat}
                 reytinglar={reytinglar}
-                bahoBer={bahoBer}
+                sevimlilar={sevimlilar}
+                sevimliAlmashtir={sevimliAlmashtir}
+              />
+            }
+          />
+          <Route
+            path="/sevimlilar"
+            element={
+              <SevimlilarSahifa
+                mahsulotlar={mahsulotlar}
+                qoshish={qoshish}
+                savat={savat}
+                reytinglar={reytinglar}
+                sevimlilar={sevimlilar}
+                sevimliAlmashtir={sevimliAlmashtir}
               />
             }
           />
@@ -155,6 +200,8 @@ export default function App() {
                 savat={savat}
                 reytinglar={reytinglar}
                 bahoBer={bahoBer}
+                sevimlilar={sevimlilar}
+                sevimliAlmashtir={sevimliAlmashtir}
               />
             }
           />
@@ -183,6 +230,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer aloqa={aloqa} />
+      <Xabar matn={xabar?.matn} havola={xabar?.havola} yopish={() => setXabar(null)} />
     </div>
   )
 }

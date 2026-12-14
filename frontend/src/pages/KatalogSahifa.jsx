@@ -1,5 +1,10 @@
+import { useMemo, useState } from 'react'
 import Filtr from '../components/Filtr.jsx'
 import MahsulotlarRoyxati from '../components/MahsulotlarRoyxati.jsx'
+
+function narxQiymati(m) {
+  return Number(m.narx) || 0
+}
 
 export default function KatalogSahifa({
   mahsulotlar,
@@ -13,13 +18,30 @@ export default function KatalogSahifa({
   qoshish,
   savat,
   reytinglar,
-  bahoBer,
+  sevimlilar,
+  sevimliAlmashtir,
 }) {
+  const [saralash, setSaralash] = useState('standart')
+
+  const tartiblangan = useMemo(() => {
+    const nusxa = [...mahsulotlar]
+    if (saralash === 'arzon') {
+      return nusxa.sort((a, b) => (narxQiymati(a) || Infinity) - (narxQiymati(b) || Infinity))
+    }
+    if (saralash === 'qimmat') {
+      return nusxa.sort((a, b) => (narxQiymati(b) || 0) - (narxQiymati(a) || 0))
+    }
+    if (saralash === 'nom') {
+      return nusxa.sort((a, b) => a.nom.localeCompare(b.nom, 'uz'))
+    }
+    return nusxa
+  }, [mahsulotlar, saralash])
+
   return (
-    <section className="katalog">
-      <div className="katalog-bosh">
-        <h2>Katalog</h2>
-        <span>{mahsulotlar.length} ta mahsulot</span>
+    <section className="pt-14 pb-18">
+      <div className="mb-4 flex items-baseline justify-between gap-4">
+        <h2 className="font-sarlavha text-[34px] text-brend-toq">Katalog</h2>
+        <span className="text-sm text-matn-och">{mahsulotlar.length} ta mahsulot</span>
       </div>
       <Filtr
         qidiruv={qidiruv}
@@ -27,16 +49,19 @@ export default function KatalogSahifa({
         kategoriyalar={kategoriyalar}
         kategoriya={kategoriya}
         setKategoriya={setKategoriya}
+        saralash={saralash}
+        setSaralash={setSaralash}
       />
       <MahsulotlarRoyxati
-        mahsulotlar={mahsulotlar}
+        mahsulotlar={tartiblangan}
         bosh={bosh}
         qidiruvBor={qidiruv !== '' || kategoriya !== 'Hammasi'}
         tozalash={tozalash}
         qoshish={qoshish}
         savat={savat}
         reytinglar={reytinglar}
-        bahoBer={bahoBer}
+        sevimlilar={sevimlilar}
+        sevimliAlmashtir={sevimliAlmashtir}
       />
     </section>
   )

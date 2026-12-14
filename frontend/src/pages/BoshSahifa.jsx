@@ -2,16 +2,25 @@ import { Link } from 'react-router'
 import Hero from '../components/Hero.jsx'
 import MahsulotlarRoyxati from '../components/MahsulotlarRoyxati.jsx'
 
-export default function BoshSahifa({ mahsulotlar, qoshish, savat, reytinglar, bahoBer }) {
+export default function BoshSahifa({
+  mahsulotlar,
+  qoshish,
+  savat,
+  reytinglar,
+  sevimlilar,
+  sevimliAlmashtir,
+}) {
   const mashhurlar = mahsulotlar.filter((m) => m.mashhur)
 
   return (
     <>
       <Hero />
-      <section className="katalog">
-        <div className="katalog-bosh">
-          <h2>Mashhur mahsulotlar</h2>
-          <Link className="katalog-havola" to="/katalog">Barcha mahsulotlar →</Link>
+      <section className="pt-14 pb-18">
+        <div className="mb-4 flex items-baseline justify-between gap-4">
+          <h2 className="font-sarlavha text-[34px] text-brend-toq">Mashhur mahsulotlar</h2>
+          <Link className="text-sm font-semibold text-brend hover:underline sm:text-[15px]" to="/katalog">
+            Barcha mahsulotlar →
+          </Link>
         </div>
         <MahsulotlarRoyxati
           mahsulotlar={mashhurlar}
@@ -20,7 +29,8 @@ export default function BoshSahifa({ mahsulotlar, qoshish, savat, reytinglar, ba
           qoshish={qoshish}
           savat={savat}
           reytinglar={reytinglar}
-          bahoBer={bahoBer}
+          sevimlilar={sevimlilar}
+          sevimliAlmashtir={sevimliAlmashtir}
         />
       </section>
     </>

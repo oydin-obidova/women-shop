@@ -1,6 +1,17 @@
 # Women's shop
 
-Ayollar uchun onlayn do‘kon (React + Vite).
+Ayollar uchun onlayn do'kon (React + Vite + Tailwind CSS 4).
+
+Dizayn qoidalari: [DESIGN.md](DESIGN.md).
+Rasmlarni almashtirish: [RASMLAR.md](RASMLAR.md).
+
+## Imkoniyatlar
+- Katalog: qidiruv, kategoriya chiplari, saralash (narx bo‘yicha, nom bo‘yicha);
+- Sevimlilar: yurak belgisi bilan saqlash, alohida `/sevimlilar` sahifasi, header’da soni;
+- Savat: rang va razmer bo‘yicha alohida qatorlar, `localStorage` da saqlanadi;
+- Buyurtma: ism, telefon va manzil tekshiruvi, buyurtma raqami;
+- Reyting: mahsulot sahifasida yulduz bilan baholash (brauzerda saqlanadi);
+- Mahsulot rasmlari: WebP, 800px, `width`/`height` va lazy-load.
 
 ## Ishga tushirish
 ```
@@ -10,11 +21,13 @@ npm run dev
 ```
 Production build: `npm run build`
 
+Rasmlarni optimallashtirish: `npm run rasmlar` (batafsil: [RASMLAR.md](RASMLAR.md)).
+
 Sayt GitHub Pages'da ham joylashadi: https://oydin-obidova.github.io/women-shop/
 (`main` ga har push qilinganda `.github/workflows/deploy-pages.yml` avtomatik build va deploy qiladi.)
 
 ## Mahsulot qo'shish
-`frontend/src/mahsulotlar.json` ga yozing, rasmni `frontend/public/rasmlar/` ga joylang:
+`frontend/src/mahsulotlar.json` ga yozing, rasmni `frontend/rasmlar-asl/` ga joylab `npm run rasmlar` ni ishga tushiring:
 ```json
 [
   {
@@ -22,7 +35,7 @@ Sayt GitHub Pages'da ham joylashadi: https://oydin-obidova.github.io/women-shop/
     "nom": "Mahsulot nomi",
     "narx": 3900000,
     "kategoriya": "Kategoriya",
-    "rasm": "fayl.jpg",
+    "rasm": "fayl.webp",
     "tavsif": "Ixtiyoriy",
     "mashhur": true,
     "ranglar": [
@@ -39,10 +52,9 @@ Sayt GitHub Pages'da ham joylashadi: https://oydin-obidova.github.io/women-shop/
 - Yulduzli baholar foydalanuvchi brauzerida saqlanadi (`localStorage`), JSON ga yozilmaydi.
 
 ## Rasmni almashtirish
-1. Yangi fotosuratni `frontend/public/rasmlar/` papkasiga tashlang.
-2. Fayl nomi eskisi bilan bir xil bo'lsa (`atlas-koylak.jpg`), kodni o'zgartirish shart emas - shunchaki eskisini ustiga yozing.
-3. Boshqa nom bersangiz, `mahsulotlar.json` dagi `"rasm"` qiymatini yangi nomga o'zgartiring.
-4. Tavsiya: JPG, taxminan 800x1000 piksel, har bir fayl 300 KB dan oshmasin (sayt tez ochilishi uchun).
+Qisqasi: original fotosuratni `frontend/rasmlar-asl/` ga tashlang, `cd frontend && npm run rasmlar` ni ishga tushiring va `mahsulotlar.json` dagi `"rasm"` ni yangi `.webp` nomiga o'zgartiring.
+
+To'liq yo'riqnoma (suratga olish talablari, mavjud rasmni almashtirish, tekshirish): [RASMLAR.md](RASMLAR.md).
 
 ## Aloqa
 Telefon, Telegram havola va manzil `frontend/src/malumot.json` da. Bo‘sh qoldirilsa, saytda ko‘rinmaydi.

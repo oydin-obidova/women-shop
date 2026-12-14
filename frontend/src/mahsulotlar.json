@@ -4,7 +4,7 @@
     "nom": "Qizil atlas ko‘ylak",
     "narx": 650000,
     "kategoriya": "Ko‘ylaklar",
-    "rasm": "atlas-koylak.jpg",
+    "rasm": "atlas-koylak.webp",
     "tavsif": "Yumshoq atlas mato, beli yopishgan, midi uzunlikda.",
     "mashhur": true,
     "ranglar": [
@@ -19,7 +19,7 @@
     "nom": "Krem ipak bluzka",
     "narx": 420000,
     "kategoriya": "Bluzkalar",
-    "rasm": "ipak-bluzka.jpg",
+    "rasm": "ipak-bluzka.webp",
     "tavsif": "Yengil ipak mato, uzun yeng, tugmali.",
     "mashhur": true,
     "ranglar": [
@@ -34,7 +34,7 @@
     "nom": "Bordo charm sumka",
     "narx": 580000,
     "kategoriya": "Aksessuarlar",
-    "rasm": "charm-sumka.jpg",
+    "rasm": "charm-sumka.webp",
     "tavsif": "Kichik o‘lchamdagi charm sumka, yelka tasmasi bilan.",
     "mashhur": true,
     "ranglar": [
@@ -48,7 +48,7 @@
     "nom": "Pushti shifon ko‘ylak",
     "narx": 590000,
     "kategoriya": "Ko‘ylaklar",
-    "rasm": "shifon-koylak.jpg",
+    "rasm": "shifon-koylak.webp",
     "tavsif": "Yengil shifon mato, nozik naqshli, bahor va yoz uchun.",
     "ranglar": [
       { "nom": "Pushti", "kod": "#f4a4bb" },
@@ -62,7 +62,7 @@
     "nom": "Oq klassik kostyum",
     "narx": 890000,
     "kategoriya": "Kostyumlar",
-    "rasm": "klassik-kostyum.jpg",
+    "rasm": "klassik-kostyum.webp",
     "tavsif": "Ikki qismli to‘plam: pidjak va shim, ofis hamda tadbirlar uchun.",
     "mashhur": true,
     "ranglar": [
@@ -77,7 +77,7 @@
     "nom": "Qora lak tufli",
     "narx": 480000,
     "kategoriya": "Poyabzallar",
-    "rasm": "qora-tufli.jpg",
+    "rasm": "qora-tufli.webp",
     "tavsif": "Qulay o‘rtacha poshna, nafis uchli bichim.",
     "ranglar": [
       { "nom": "Qora", "kod": "#1f1f1f" },
@@ -90,7 +90,7 @@
     "nom": "Marvaridli sirg‘a va marjon",
     "narx": 240000,
     "kategoriya": "Aksessuarlar",
-    "rasm": "marvarid-taqinchoq.jpg",
+    "rasm": "marvarid-taqinchoq.webp",
     "tavsif": "Nafis marvarid ko‘rinishidagi taqinchoqlar to‘plami.",
     "ranglar": [
       { "nom": "Oltin", "kod": "#d8b25e" },
@@ -102,7 +102,7 @@
     "nom": "Qaymoqrang kashmir sviter",
     "narx": 460000,
     "kategoriya": "Bluzkalar",
-    "rasm": "kashmir-sviter.jpg",
+    "rasm": "kashmir-sviter.webp",
     "tavsif": "Issiq va mayin kashmir trikotaj, erkin bichim.",
     "ranglar": [
       { "nom": "Qaymoq", "kod": "#efe3d0" },
@@ -116,7 +116,7 @@
     "nom": "Bej rangli plash",
     "narx": 950000,
     "kategoriya": "Ustki kiyim",
-    "rasm": "bej-plash.svg",
+    "rasm": "bej-plash.webp",
     "tavsif": "Kamarli klassik trençkot, bahor va kuz mavsumi uchun.",
     "ranglar": [
       { "nom": "Bej", "kod": "#cbb18f" },
@@ -130,7 +130,7 @@
     "nom": "Qora baxmal ko‘ylak",
     "narx": 720000,
     "kategoriya": "Ko‘ylaklar",
-    "rasm": "baxmal-koylak.jpg",
+    "rasm": "baxmal-koylak.webp",
     "tavsif": "Kechki tadbirlar uchun nafis qora baxmal ko‘ylak.",
     "ranglar": [
       { "nom": "Qora", "kod": "#1f1f1f" },
@@ -144,7 +144,7 @@
     "nom": "Moviy denim ko‘ylak",
     "narx": 490000,
     "kategoriya": "Ko‘ylaklar",
-    "rasm": "denim-koylak.jpg",
+    "rasm": "denim-koylak.webp",
     "tavsif": "Kundalik kiyish uchun qulay belbog‘li jinsi ko‘ylak.",
     "ranglar": [
       { "nom": "Moviy", "kod": "#5b7fa6" },
@@ -157,7 +157,7 @@
     "nom": "Zaytun rangli shoyi kofta",
     "narx": 380000,
     "kategoriya": "Bluzkalar",
-    "rasm": "shoyi-kofta.jpg",
+    "rasm": "shoyi-kofta.webp",
     "tavsif": "Nafis shoyi mato, erkin va yengil bichim.",
     "ranglar": [
       { "nom": "Zaytun", "kod": "#6b7a4f" },
@@ -171,7 +171,7 @@
     "nom": "Qora klassik vodolazka",
     "narx": 340000,
     "kategoriya": "Bluzkalar",
-    "rasm": "qora-vodolazka.svg",
+    "rasm": "qora-vodolazka.webp",
     "tavsif": "Elastik paxta-kashmir aralashmali bazaviy vodolazka.",
     "ranglar": [
       { "nom": "Qora", "kod": "#1f1f1f" },
@@ -185,7 +185,7 @@
     "nom": "Oltin rangli soat",
     "narx": 620000,
     "kategoriya": "Aksessuarlar",
-    "rasm": "oltin-soat.jpg",
+    "rasm": "oltin-soat.webp",
     "tavsif": "Nafis metall tasmali ayollar qo‘l soati.",
     "ranglar": [
       { "nom": "Oltin", "kod": "#d8b25e" },
@@ -197,7 +197,7 @@
     "nom": "Ipak ro‘mol",
     "narx": 210000,
     "kategoriya": "Aksessuarlar",
-    "rasm": "ipak-romol.svg",
+    "rasm": "ipak-romol.webp",
     "tavsif": "Gulli naqshli tabiiy ipak sharf-ro‘mol.",
     "ranglar": [
       { "nom": "Pushti", "kod": "#f4a4bb" },
@@ -210,7 +210,7 @@
     "nom": "Binafsha rangli yubka",
     "narx": 390000,
     "kategoriya": "Yubkalar",
-    "rasm": "yubka.svg",
+    "rasm": "yubka.webp",
     "tavsif": "Yuqori bel, yumshoq burmali midi yubka.",
     "ranglar": [
       { "nom": "Binafsha", "kod": "#7a5ea8" },
@@ -224,7 +224,7 @@
     "nom": "Moviy jinsi shim",
     "narx": 450000,
     "kategoriya": "Shimlar",
-    "rasm": "jinsi-shim.svg",
+    "rasm": "jinsi-shim.webp",
     "tavsif": "Baland bel, to‘g‘ri bichimli klassik jinsi shim.",
     "ranglar": [
       { "nom": "Moviy", "kod": "#4a6d96" },
@@ -238,7 +238,7 @@
     "nom": "Oq paxta mayka",
     "narx": 150000,
     "kategoriya": "Bluzkalar",
-    "rasm": "paxta-mayka.svg",
+    "rasm": "paxta-mayka.webp",
     "tavsif": "100% paxta, kundalik kiyish uchun qulay mayka.",
     "ranglar": [
       { "nom": "Oq", "kod": "#ffffff" },
@@ -252,7 +252,7 @@
     "nom": "Yashil yozgi sandal",
     "narx": 320000,
     "kategoriya": "Poyabzallar",
-    "rasm": "yozgi-sandal.svg",
+    "rasm": "yozgi-sandal.webp",
     "tavsif": "Yengil va qulay sandal, yozgi kunlar uchun.",
     "ranglar": [
       { "nom": "Yashil", "kod": "#3f7a5e" },
@@ -265,7 +265,7 @@
     "nom": "Sariq gulli yozgi ko‘ylak",
     "narx": 520000,
     "kategoriya": "Ko‘ylaklar",
-    "rasm": "sariq-koylak.svg",
+    "rasm": "sariq-koylak.webp",
     "tavsif": "Yengil mato, mayda gulli naqsh, quyoshli kunlar uchun.",
     "ranglar": [
       { "nom": "Sariq", "kod": "#e8c76a" },
@@ -279,7 +279,7 @@
     "nom": "Kulrang kardigan",
     "narx": 480000,
     "kategoriya": "Ustki kiyim",
-    "rasm": "kardigan.svg",
+    "rasm": "kardigan.webp",
     "tavsif": "Yumshoq trikotaj kardigan, tugmali va cho‘ntakli.",
     "ranglar": [
       { "nom": "Kulrang", "kod": "#9a9a9a" },

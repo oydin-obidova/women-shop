@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { narxFormat } from '../utils/narx.js'
+import Tugma from '../components/Tugma.jsx'
 
 function buyurtmaRaqamYarat() {
   return `WS-${Math.floor(100000 + Math.random() * 900000)}`
@@ -66,15 +66,15 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
 
   if (yuborilganBuyurtma) {
     return (
-      <section className="sahifa-bolim">
-        <div className="bosh-holat">
-          <h3>Rahmat, {yuborilganBuyurtma.ism}!</h3>
-          <p className="buyurtma-raqam">
-            Buyurtma raqamingiz: <strong>#{yuborilganBuyurtma.raqam}</strong>
+      <section className="pt-3 pb-18">
+        <div className="rounded-[20px] border-2 border-dashed border-pushti bg-oq px-6 py-14 text-center">
+          <h3 className="mb-2 font-sarlavha text-[22px] text-brend-toq">Rahmat, {yuborilganBuyurtma.ism}!</h3>
+          <p className="mt-2 text-base text-matn">
+            Buyurtma raqamingiz: <strong className="text-lg text-brend">#{yuborilganBuyurtma.raqam}</strong>
           </p>
-          <p>Buyurtmangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz.</p>
-          <div className="holat-tugma">
-            <Link className="asosiy-tugma" to="/katalog">Katalogga qaytish</Link>
+          <p className="mt-1 text-matn-och">Buyurtmangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz.</p>
+          <div className="mt-5">
+            <Tugma to="/katalog">Katalogga qaytish</Tugma>
           </div>
         </div>
       </section>
@@ -83,30 +83,38 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
 
   if (qatorlar.length === 0) {
     return (
-      <section className="sahifa-bolim">
-        <div className="bosh-holat">
-          <h3>Savat bo‘sh</h3>
-          <p>Buyurtma berish uchun avval katalogdan mahsulot tanlang.</p>
-          <div className="holat-tugma">
-            <Link className="asosiy-tugma" to="/katalog">Katalogga o‘tish</Link>
+      <section className="pt-3 pb-18">
+        <div className="rounded-[20px] border-2 border-dashed border-pushti bg-oq px-6 py-14 text-center">
+          <h3 className="mb-2 font-sarlavha text-[22px] text-brend-toq">Savat bo‘sh</h3>
+          <p className="text-matn-och">Buyurtma berish uchun avval katalogdan mahsulot tanlang.</p>
+          <div className="mt-5">
+            <Tugma to="/katalog">Katalogga o‘tish</Tugma>
           </div>
         </div>
       </section>
     )
   }
 
+  const maydonSinf = (xato) =>
+    `h-12 rounded-xl border bg-fon px-4 text-matn outline-none transition-colors focus:border-brend ${
+      xato ? 'border-xato' : 'border-chiziq'
+    }`
+
   return (
-    <section className="sahifa-bolim">
-      <div className="katalog-bosh">
-        <h2>Buyurtma berish</h2>
-        <span>Jami: {narxFormat(jami)}</span>
+    <section className="pt-3 pb-18">
+      <div className="mb-4 flex items-baseline justify-between gap-4">
+        <h2 className="font-sarlavha text-[34px] text-brend-toq">Buyurtma berish</h2>
+        <span className="text-sm text-matn-och">Jami: {narxFormat(jami)}</span>
       </div>
 
-      <div className="buyurtma-tarkib">
-        <form className="buyurtma-forma" onSubmit={yuborish} noValidate>
-          <div className="maydon">
-            <label htmlFor="buyurtma-ism">Ism</label>
+      <div className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">
+        <form className="flex flex-col gap-4 rounded-[20px] border border-chiziq bg-oq p-5" onSubmit={yuborish} noValidate>
+          <div className="flex flex-col gap-2">
+            <label className="text-sm font-semibold text-matn" htmlFor="buyurtma-ism">
+              Ism
+            </label>
             <input
+              className={maydonSinf(xatolar.ism)}
               id="buyurtma-ism"
               type="text"
               value={ism}
@@ -114,12 +122,15 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
               placeholder="Ismingizni kiriting"
               aria-invalid={Boolean(xatolar.ism)}
             />
-            {xatolar.ism && <p className="maydon-xato">{xatolar.ism}</p>}
+            {xatolar.ism && <p className="text-[13px] font-medium text-xato">{xatolar.ism}</p>}
           </div>
 
-          <div className="maydon">
-            <label htmlFor="buyurtma-telefon">Telefon</label>
+          <div className="flex flex-col gap-2">
+            <label className="text-sm font-semibold text-matn" htmlFor="buyurtma-telefon">
+              Telefon
+            </label>
             <input
+              className={maydonSinf(xatolar.telefon)}
               id="buyurtma-telefon"
               type="tel"
               value={telefon}
@@ -127,12 +138,15 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
               placeholder="+998 90 123 45 67"
               aria-invalid={Boolean(xatolar.telefon)}
             />
-            {xatolar.telefon && <p className="maydon-xato">{xatolar.telefon}</p>}
+            {xatolar.telefon && <p className="text-[13px] font-medium text-xato">{xatolar.telefon}</p>}
           </div>
 
-          <div className="maydon">
-            <label htmlFor="buyurtma-manzil">Manzil</label>
+          <div className="flex flex-col gap-2">
+            <label className="text-sm font-semibold text-matn" htmlFor="buyurtma-manzil">
+              Manzil
+            </label>
             <input
+              className={maydonSinf(xatolar.manzil)}
               id="buyurtma-manzil"
               type="text"
               value={manzil}
@@ -140,33 +154,33 @@ export default function BuyurtmaSahifa({ qatorlar, jami, savatniTozala }) {
               placeholder="Shahar, tuman, ko‘cha va uy raqami"
               aria-invalid={Boolean(xatolar.manzil)}
             />
-            {xatolar.manzil && <p className="maydon-xato">{xatolar.manzil}</p>}
+            {xatolar.manzil && <p className="text-[13px] font-medium text-xato">{xatolar.manzil}</p>}
           </div>
 
-          <button type="submit" className="asosiy-tugma keng">
+          <Tugma type="submit" keng>
             Buyurtmani tasdiqlash
-          </button>
+          </Tugma>
         </form>
 
-        <aside className="savat-xulosa">
-          <h3>Tanlangan mahsulotlar</h3>
-          <ul className="buyurtma-royxat">
+        <aside className="rounded-[20px] border border-chiziq bg-oq p-5">
+          <h3 className="mb-4 font-sarlavha text-[22px] text-brend-toq">Tanlangan mahsulotlar</h3>
+          <ul className="mb-4 flex flex-col gap-2 border-b border-chiziq pb-4">
             {qatorlar.map(({ kalit, mahsulot, soni, rang, razmer }) => {
               const variant = [rang, razmer ? `${razmer} razmer` : ''].filter(Boolean).join(' · ')
               return (
-                <li key={kalit}>
+                <li key={kalit} className="flex justify-between gap-3 text-sm">
                   <span>
                     {mahsulot.nom}
                     {variant ? ` (${variant})` : ''} × {soni}
                   </span>
-                  <strong>{narxFormat(soni * mahsulot.narx)}</strong>
+                  <strong className="whitespace-nowrap text-matn">{narxFormat(soni * mahsulot.narx)}</strong>
                 </li>
               )
             })}
           </ul>
-          <div className="jami">
+          <div className="flex items-baseline justify-between">
             <span>Jami</span>
-            <strong>{narxFormat(jami)}</strong>
+            <strong className="font-sarlavha text-[22px] text-brend">{narxFormat(jami)}</strong>
           </div>
         </aside>
       </div>
